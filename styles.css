@@ -1,0 +1,17 @@
+#initBox {
+    float: left;
+    width: 50%
+}
+
+#initBox div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 5fr 5fr;
+}
+
+#initBox div p {
+    text-align: center;
+}
+
+#initBox div p:nth-child(4), #initBox div p:nth-child(5) {
+    text-align: left;
+}
