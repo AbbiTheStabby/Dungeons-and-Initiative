@@ -1,3 +1,31 @@
+:root {
+    --background: hsl(0 0 12);
+    --navbar: hsl(0 0 16);
+    --foreground: hsl(0 0 15);
+    --midground: hsl(0 0 13);
+    --fronterground: hsl(0 0 19);
+    --major-text: hsla(0, 0%, 100%, .86);
+    --text: hsla(0, 0%, 100%, .7);
+    --minor-text: hsla(0, 0%, 100%, .6);
+    --sub-text: hsla(0, 0%, 100%, .4);
+    --sub-sub-text: hsla(0, 0%, 100%, .2);
+    --primary: pink;
+    --secondary: chartreuse;
+}
+
+* {
+    color: var(--text);
+    font-family: "Noto Sans", "Segoe UI", sans-serif;
+    caret-color: transparent;
+    transition: 0.25s;
+    scrollbar-color: var(--text) var(--background)
+}
+
+*::selection {
+    background-color: var(--secondary);
+    color: var(--navbar);
+}
+
 #initBox {
     float: left;
     width: 50%
