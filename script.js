@@ -14,3 +14,7 @@ HTMLObjectElement.prototype.createElement = function(tag, classes = [], textCont
     this.appendChild(element)
     return element
 }
+
+export function id(ObjectID) {
+    return document.getElementById(ObjectID)
+}
