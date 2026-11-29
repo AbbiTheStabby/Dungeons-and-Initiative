@@ -29,6 +29,9 @@ function storageArray(storageObject, key, task, value) {
     let foundObject = storageObject.get(key)
     if (foundObject instanceof Array) {
         return foundObject
+    } else if (foundObject === null) {
+        storageObject.set(key, [])
+        return []
     } else {
         throw new Error(`Cannot ${task} ${value} to ${key} as it is an ${typeof foundObject}, not an Array`)
     }
