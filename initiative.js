@@ -6,7 +6,7 @@ let initBox = id("initBox")
 let creatureArray = []
 
 for (let i = 0; i < 20; i++) {
-    creatureArray.push(new Creature(1, 1, 1, "Joe"))
+    creatureArray.push(new Creature(i, 1, 1, "Joe"))
 }
 
 function loadCreatures() {
@@ -24,18 +24,19 @@ function loadCreatures() {
 
         let creatureObject = initBox.renderCreature(creatureArray[i])
         creatureObject.addEventListener("click", function(event) {
+            let thisIndex = Array.from(initBox.children).indexOf(this)
             if (event.ctrlKey) {
-                flip(i)
+                flip(thisIndex)
             } else if (event.shiftKey) {
                 let start
                 let end
                 let lastClicked = sessionStorage.get("lastClickedIndex", i)
-                if (lastClicked > i) {
-                    start = i
+                if (lastClicked > thisIndex) {
+                    start = thisIndex
                     end = lastClicked - 1
                 } else {
                     start = lastClicked + 1
-                    end = i
+                    end = thisIndex
                 }
                 for (let j = start; j <= end; j++) {
                     flip(j)
@@ -44,15 +45,15 @@ function loadCreatures() {
                 for (let j = 0; j < initBox.children.length; j++) {
                     initBox.children[j].classList.remove("active")
                 }
-                if (sessionStorage.includes("currentlyActive", i)) {
+                if (sessionStorage.includes("currentlyActive", thisIndex)) {
                     sessionStorage.set("currentlyActive", [])
                     this.classList.remove("active")
                 } else {
-                    sessionStorage.set("currentlyActive", [i])
+                    sessionStorage.set("currentlyActive", [thisIndex])
                     this.classList.add("active")
                 }
             }
-            sessionStorage.set("lastClickedIndex", i)
+            sessionStorage.set("lastClickedIndex", thisIndex)
         })
     }
 }
