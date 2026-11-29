@@ -7,20 +7,21 @@ Storage.prototype.get = function(key) {
 }
 
 Storage.prototype.push = function(key, value) {
-    let existingData = this.get(key)
-    if (existingData instanceof Array) {
-        existingData.push(value)
-        this.set(key, existingData)
-    } else {
-        throw new Error(`Cannot push ${value} to ${key} as it is an ${typeof existingData}, not an Array`)
-    }
+    let existingData = storageArray(this, key, "push", value)
+    existingData.push(value)
+    this.set(key, existingData)
 }
 
 Storage.prototype.contains = function(key, value) {
-    let existingData = this.get(key)
-    if (existingData instanceof Array) {
-        return existingData.contains(value)
+    let existingData = storageArray(this, key, "contains", value)
+    return existingData.contains(value)
+}
+
+function storageArray(storageObject, key, task, value) {
+    let foundObject = storageObject.get(key)
+    if (foundObject instanceof Array) {
+        return foundObject
     } else {
-        throw new Error(`Cannot push ${value} to ${key} as it is an ${typeof existingData}, not an Array`)
+        throw new Error(`Cannot ${task} ${value} to ${key} as it is an ${typeof foundObject}, not an Array`)
     }
 }
