@@ -1,3 +1,5 @@
+import {createElement} from "script.js"
+
 class Creature {
     constructor(init, hp, ac, name) {
         this.init = init
@@ -8,4 +10,26 @@ class Creature {
         this.name = name
         this.conditions = []
     }
+
+    function
+    renderCreature() {
+        let container = createElement("div")
+        container.createElement("span", [], this.init)
+        container.createElement("span", [], this.ac)
+        if (this.tempHp > 0) {
+            container.createElement("span", [], `${this.currentHp} + ${this.tempHp} / ${this.maxHp}`)
+        }
+        container.createElement("span", [], `${this.currentHp} / ${this.maxHp}`)
+        container.createElement("span", [], this.name)
+        container.createElement("span", [], this.conditions.join(", "))
+        return container
+    }
+}
+
+/**
+ * Renders the given creature and appends it to this element
+ * @param creature Creature
+ */
+HTMLObjectElement.prototype.renderCreature = function(creature) {
+    this.appendChild(creature.renderCreature())
 }
