@@ -18,3 +18,11 @@ HTMLElement.prototype.createElement = function(tag, classes = [], textContent=""
 export function id(ObjectID) {
     return document.getElementById(ObjectID)
 }
+
+Storage.prototype.set = function(key, value) {
+    this.setItem(key, JSON.stringify(value))
+}
+
+Storage.prototype.get = function(key) {
+    return JSON.parse(this.getItem(key))
+}
