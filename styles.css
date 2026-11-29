@@ -110,3 +110,12 @@ body {
 #initBox .active:nth-child(2n-1)::selection {
     background-color: color-mix(in srgb, var(--foreground), var(--primary));
 }
+
+/* Monster Data */
+#monsterData {
+    width: calc(50% - 24px);
+    padding: 8px;
+    height: calc(60svh - 16px);
+    float: right;
+    background-color: var(--foreground)
+}
