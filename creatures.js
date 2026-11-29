@@ -31,5 +31,7 @@ export class Creature {
  * @param creature Creature
  */
 HTMLElement.prototype.renderCreature = function(creature) {
-    this.appendChild(creature.renderCreature())
+    let creatureHTMLObject = creature.renderCreature()
+    this.appendChild(creatureHTMLObject)
+    return creatureHTMLObject
 }
