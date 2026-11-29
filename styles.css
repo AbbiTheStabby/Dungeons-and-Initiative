@@ -9,8 +9,8 @@
     --minor-text: hsla(0, 0%, 100%, .6);
     --sub-text: hsla(0, 0%, 100%, .4);
     --sub-sub-text: hsla(0, 0%, 100%, .2);
-    --primary: pink;
-    --secondary: chartreuse;
+    --primary: #f6b2be;
+    --secondary: #8cead8;
 }
 
 * {
@@ -26,20 +26,58 @@
     color: var(--navbar);
 }
 
+body {
+    background-color: var(--background);
+    font-size: 0.83vw;
+}
+
 #initBox {
     float: left;
-    width: 50%
+    width: 50%;
+    overflow-y: scroll;
+    height: calc(100svh - 44px - 0.83vw);
+    margin: 8px 0
 }
 
-#initBox div {
+#initBox div, #initHeader {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 5fr 5fr;
+    padding: 8px;
+    margin: 8px 8px 8px 0
 }
 
-#initBox div p {
+#initBox div span {
+    cursor: pointer;
+}
+
+#initBox div:hover span {
+    color: var(--secondary)
+}
+
+#initBox div span, #initHeader span {
     text-align: center;
 }
 
-#initBox div p:nth-child(4), #initBox div p:nth-child(5) {
+#initBox div span:nth-child(4), #initBox div span:nth-child(5), #initHeader span:nth-child(4), #initHeader span:nth-child(5) {
     text-align: left;
+}
+
+#initHeader {
+    background-color: var(--fronterground) !important;
+    font-weight: bold;
+    position: sticky;
+    margin: 0;
+    width: calc(50% - 39px);
+}
+
+#initBox div:nth-child(1) {
+    margin-top: 0
+}
+
+#initBox div:nth-child(2n-1) {
+    background-color: var(--foreground);
+}
+
+#initBox div:nth-child(2n) {
+    background-color: var(--navbar);
 }
