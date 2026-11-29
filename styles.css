@@ -38,7 +38,17 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 5fr 5fr;
     padding: 8px;
+    margin: 0 8px 0 0;
+}
+
+#initHeader {
     margin: 8px 8px 8px 0
+}
+
+#initBox div {
+    border-style: solid;
+    border-color: var(--background);
+    border-width: 4px 0
 }
 
 #initBox div span {
