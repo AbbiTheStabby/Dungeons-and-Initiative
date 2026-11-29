@@ -9,7 +9,7 @@ export function createElement(tag, classes = [], textContent = "") {
     return element
 }
 
-HTMLObjectElement.prototype.createElement = function(tag, classes = [], textContent="") {
+HTMLElement.prototype.createElement = function(tag, classes = [], textContent="") {
     let element = createElement(tag, classes, textContent)
     this.appendChild(element)
     return element

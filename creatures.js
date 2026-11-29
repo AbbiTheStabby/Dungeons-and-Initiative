@@ -30,6 +30,6 @@ class Creature {
  * Renders the given creature and appends it to this element
  * @param creature Creature
  */
-HTMLObjectElement.prototype.renderCreature = function(creature) {
+HTMLElement.prototype.renderCreature = function(creature) {
     this.appendChild(creature.renderCreature())
 }
