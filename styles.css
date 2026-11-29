@@ -81,3 +81,7 @@ body {
 #initBox div:nth-child(2n) {
     background-color: var(--navbar);
 }
+
+#initBox .active span {
+    font-weight: bold
+}
