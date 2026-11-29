@@ -12,9 +12,9 @@ Storage.prototype.push = function(key, value) {
     this.set(key, existingData)
 }
 
-Storage.prototype.contains = function(key, value) {
-    let existingData = storageArray(this, key, "contains", value)
-    return existingData.contains(value)
+Storage.prototype.includes = function(key, value) {
+    let existingData = storageArray(this, key, "includes", value)
+    return existingData.includes(value)
 }
 
 Storage.prototype.pull = function(key, value) {
