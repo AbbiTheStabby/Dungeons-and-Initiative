@@ -32,9 +32,9 @@ function loadCreatures() {
                 let lastClicked = sessionStorage.get("lastClickedIndex", i)
                 if (lastClicked > i) {
                     start = i
-                    end = lastClicked
+                    end = lastClicked - 1
                 } else {
-                    start = lastClicked
+                    start = lastClicked + 1
                     end = i
                 }
                 for (let j = start; j <= end; j++) {
