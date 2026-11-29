@@ -58,4 +58,16 @@ function loadCreatures() {
     }
 }
 
+window.addEventListener("keydown", function(event) {
+    if (event.key === "Backspace" || event.key === "Delete") {
+        if (event.shiftKey || window.confirm("Are you sure you want to delete?")) {
+            let selectedCreatures = sessionStorage.get("currentlyActive")
+            for (let i = 0; i < selectedCreatures.length; i++) {
+                initBox.children[selectedCreatures[i]].remove()
+            }
+            sessionStorage.set("currentlyActive", [])
+        }
+    }
+})
+
 loadCreatures()
