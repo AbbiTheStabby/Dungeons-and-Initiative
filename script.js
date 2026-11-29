@@ -36,3 +36,12 @@ Storage.prototype.push = function(key, value) {
         throw new Error(`Cannot push ${value} to ${key} as it is an ${typeof existingData}, not an Array`)
     }
 }
+
+Storage.prototype.contains = function(key, value) {
+    let existingData = this.get(key)
+    if (existingData instanceof Array) {
+        return existingData.contains(value)
+    } else {
+        throw new Error(`Cannot push ${value} to ${key} as it is an ${typeof existingData}, not an Array`)
+    }
+}
