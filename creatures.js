@@ -1,6 +1,6 @@
-import {createElement} from "script.js"
+import {createElement} from "/script.js"
 
-class Creature {
+export class Creature {
     constructor(init, hp, ac, name) {
         this.init = init
         this.ac = ac
