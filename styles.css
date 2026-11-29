@@ -82,6 +82,10 @@ body {
     background-color: var(--navbar);
 }
 
-#initBox .active span {
-    font-weight: bold
+#initBox .active:nth-child(2n) {
+    background-color: color-mix(in srgb, var(--navbar), var(--primary));
+}
+
+#initBox .active:nth-child(2n-1) {
+    background-color: color-mix(in srgb, var(--foreground), var(--primary));
 }
