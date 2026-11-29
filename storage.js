@@ -17,6 +17,14 @@ Storage.prototype.contains = function(key, value) {
     return existingData.contains(value)
 }
 
+Storage.prototype.pull = function(key, value) {
+    let existingData = storageArray(this, key, "pull", value)
+    let index = existingData.indexOf(value)
+    delete existingData[index]
+    this.set(key, existingData)
+    return index
+}
+
 function storageArray(storageObject, key, task, value) {
     let foundObject = storageObject.get(key)
     if (foundObject instanceof Array) {
