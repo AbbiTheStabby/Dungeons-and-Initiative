@@ -13,7 +13,7 @@ for (let i = 0; i < 20; i++) {
 function popup() {
     let overlay = window.document.body.createElement("div", ["popup"])
     overlay.addEventListener("click", function() {
-        this.parentElement.removeChild(this.parentElement)
+        this.parentElement.removeChild(this)
     })
     return overlay.createElement("div")
 }
