@@ -1,14 +1,10 @@
-import {Creature} from "/creatures.js"
+import {Creature, ImportedMonster} from "/creatures.js"
 import {createElement, id} from "/script.js"
 import {} from "/storage.js"
 import monsters from "/monsters.json" with {type:"json"}
 
 let initBox = id("initBox")
 let creatureArray = []
-
-for (let i = 0; i < 20; i++) {
-    creatureArray.push(new Creature(i, 1, 1, "Joe"))
-}
 
 function popup() {
     let overlay = window.document.body.createElement("div", ["popup"])
@@ -21,18 +17,20 @@ function popup() {
 }
 
 function loadCreatures() {
-    creatureArray.sort((a, b) => a.init - b.init)
-    for (let i = 0; i < creatureArray.length; i++) {
-        function flip(index) {
-            if (sessionStorage.includes("currentlyActive", index)) {
-                sessionStorage.pull("currentlyActive", index)
-                initBox.children[index].classList.remove("active")
-            } else {
-                sessionStorage.push("currentlyActive", index)
-                initBox.children[index].classList.add("active")
-            }
-        }
+    creatureArray = creatureArray.sort((a, b) => a.init - b.init)
+    initBox.clear()
 
+    function flip(index) {
+        if (sessionStorage.includes("currentlyActive", index)) {
+            sessionStorage.pull("currentlyActive", index)
+            initBox.children[index].classList.remove("active")
+        } else {
+            sessionStorage.push("currentlyActive", index)
+            initBox.children[index].classList.add("active")
+        }
+    }
+
+    for (let i = 0; i < creatureArray.length; i++) {
         let creatureObject = initBox.renderCreature(creatureArray[i])
         creatureObject.addEventListener("click", function(event) {
             let thisIndex = Array.from(initBox.children).indexOf(this)
@@ -85,7 +83,13 @@ id("import").addEventListener("click", function(event) {
     let overlay = popup()
     let scrollbox = overlay.createElement("div", ["popup-scrollbox"])
     Object.entries(monsters).forEach(([name, data]) => {
-        scrollbox.createElement("div", [], name)
+        scrollbox.createElement("div", [], name).addEventListener("click", function(event) {
+            creatureArray.push(new ImportedMonster(name, data))
+            if (!event.shiftKey) {
+                window.document.body.removeChild(this.parentElement.parentElement.parentElement)
+                loadCreatures()
+            }
+        })
     })
 })
 

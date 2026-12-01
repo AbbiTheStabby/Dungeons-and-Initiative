@@ -29,6 +29,20 @@ HTMLElement.prototype.createElement = function(tag, classes = [], textContent=""
     return element
 }
 
+HTMLElement.prototype.clear = function(amountLeft = 0) {
+    while (this.children.length > amountLeft) {
+        this.removeChild(this.firstChild)
+    }
+}
+
 export function id(ObjectID) {
     return document.getElementById(ObjectID)
+}
+
+export function dice(size=20, amount=1) {
+    let total = 0
+    for (let i = 0; i < amount; i++) {
+        total += Math.floor(Math.random() * size) + 1
+    }
+    return total
 }

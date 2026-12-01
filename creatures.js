@@ -1,4 +1,5 @@
-import {createElement} from "/script.js"
+import {createElement, dice} from "/script.js"
+import monsters from "/monsters.json" with {type:"json"}
 
 export class Creature {
     constructor(init, hp, ac, name) {
@@ -23,6 +24,47 @@ export class Creature {
         container.createElement("span", [], this.name)
         container.createElement("span", [], this.conditions.join(", "))
         return container
+    }
+}
+
+export class Monster extends Creature {
+    constructor(initBonus, health, ac, name, identifier="") {
+        let hp
+        if (Array.isArray(health)) {
+            hp = dice(health[0], health[1]) + health[2]
+        } else {
+            hp = parseInt(health)
+        }
+        super(dice() + initBonus, hp, ac, name);
+        this.identifier = identifier
+    }
+
+    function
+    renderCreature() {
+        let container = createElement("div")
+        container.createElement("span", [], this.init)
+        container.createElement("span", [], this.ac)
+        if (this.tempHp > 0) {
+            container.createElement("span", [], `${this.currentHp} + ${this.tempHp} / ${this.maxHp}`)
+        }
+        container.createElement("span", [], `${this.currentHp} / ${this.maxHp}`)
+        let identifier = this.identifier
+        if (identifier && identifier[0] !== " ") {
+            identifier = ` (${identifier})`
+        }
+        container.createElement("span", [], this.name + identifier)
+        container.createElement("span", [], this.conditions.join(", "))
+        return container
+    }
+}
+
+export class ImportedMonster extends Monster {
+    constructor(monsterName, monsterData={}) {
+        if (!monsterData) {
+            monsterData = monsters[monsterName];
+        }
+        super(monsterData["Initiative"], monsterData["HP"], monsterData["Armour"], monsterData["Name"]);
+        this.data = monsterData
     }
 }
 
