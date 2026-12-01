@@ -164,3 +164,11 @@ body {
     margin: 7svh 7svw;
     opacity: 1
 }
+
+.popup-scrollbox {
+    overflow-y: scroll;
+    height: calc(86svh - 16px);
+    padding: 8px;
+    width: calc(43svw - 16px);
+    float: right
+}

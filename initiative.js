@@ -83,6 +83,10 @@ window.addEventListener("keydown", function(event) {
 
 id("import").addEventListener("click", function(event) {
     let overlay = popup()
+    let scrollbox = overlay.createElement("div", ["popup-scrollbox"])
+    Object.entries(monsters).forEach(([name, data]) => {
+        scrollbox.createElement("div", [], name)
+    })
 })
 
 loadCreatures()
