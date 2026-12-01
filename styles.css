@@ -149,11 +149,18 @@ body {
 /* Popup */
 .popup {
     position: absolute;
-    background-color: black;
-    opacity: 0.6;
+    background-color: hsla(0, 0%, 5%, .7);
     top: 0;
     left: 0;
     width: 100svw;
     height: 100svh;
     z-index: 1
+}
+
+.popup > div {
+    background-color: var(--foreground);
+    width: 86%;
+    height: 86%;
+    margin: 7svh 7svw;
+    opacity: 1
 }
