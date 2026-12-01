@@ -3,9 +3,10 @@
  * @param {String} tag
  * @param {String[]} classes
  * @param {String} textContent
+ * @param {String} id
  * @returns {HTMLElement}
  */
-export function createElement(tag, classes = [], textContent = "") {
+export function createElement(tag, classes = [], textContent = "", id="") {
     let element = document.createElement(tag)
     for (let i = 0; i < classes.length; i++) {
         element.classList.add(classes[i])
@@ -13,6 +14,7 @@ export function createElement(tag, classes = [], textContent = "") {
     if (textContent) {
         element.textContent = String(textContent)
     }
+    element.id = id
     return element
 }
 
@@ -21,10 +23,11 @@ export function createElement(tag, classes = [], textContent = "") {
  * @param {String} tag
  * @param {String[]} classes
  * @param {String} textContent
+ * @param {String} id
  * @returns {HTMLElement}
  * */
-HTMLElement.prototype.createElement = function(tag, classes = [], textContent="") {
-    let element = createElement(tag, classes, textContent)
+HTMLElement.prototype.createElement = function(tag, classes = [], textContent="", id="") {
+    let element = createElement(tag, classes, textContent, id)
     this.appendChild(element)
     return element
 }
