@@ -4,7 +4,7 @@ import {} from "/storage.js"
 import monsters from "/monsters.json" with {type:"json"}
 
 let initBox = id("initBox")
-let creatureArray = new CreatureArray()
+let creatureArray = new CreatureArray(localStorage.get("Encounter"))
 
 function popup() {
     let overlay = window.document.body.createElement("div", ["popup"])
@@ -18,6 +18,7 @@ function popup() {
 
 function loadCreatures() {
     creatureArray.sort()
+    localStorage.set("Encounter", creatureArray.json())
     initBox.clear()
 
     function flip(index) {
@@ -30,7 +31,7 @@ function loadCreatures() {
         }
     }
 
-    for (let i = 0; i < creatureArray.length; i++) {
+    for (let i = 0; i < creatureArray.length(); i++) {
         let creatureObject = initBox.renderCreature(creatureArray.get(i))
         creatureObject.addEventListener("click", function(event) {
             let thisIndex = Array.from(initBox.children).indexOf(this)
@@ -74,6 +75,7 @@ window.addEventListener("keydown", function(event) {
             for (let i = 0; i < selectedCreatures.length; i++) {
                 initBox.children[selectedCreatures[i]].remove()
                 creatureArray.delete(i)
+                localStorage.set("Encounter", creatureArray.json())
             }
             sessionStorage.set("currentlyActive", [])
         }
@@ -93,10 +95,6 @@ id("import").addEventListener("click", function(event) {
         })
     })
 })
-
-window.addEventListener('beforeunload', function () {
-    localStorage.set("Encounter", creatureArray)
-});
 
 
 loadCreatures()

@@ -2,18 +2,38 @@ import {createElement, dice} from "/script.js"
 import monsters from "/monsters.json" with {type:"json"}
 
 export class CreatureArray {
-    constructor() {
+    constructor(jsonData) {
         this.array = []
-    }
+        if (jsonData) {
+            for (let i = 0; i < jsonData.length; i++) {
+                let currentCreature = jsonData[i]
+                let currentCreatureObject
+                if (currentCreature["Tag"] === "Monster") {
+                    currentCreatureObject = new Monster(0, currentCreature["MaxHP"], currentCreature["AC"], currentCreature["Name"], currentCreature["Identifier"])
+                    currentCreatureObject.init = currentCreature["Init"]
+                } else if (currentCreature["Tag"] === "ImportedMonster") {
+                    currentCreatureObject = new ImportedMonster(currentCreature["Name"])
+                    currentCreatureObject.init = currentCreature["Init"]
+                    currentCreatureObject.maxHp = currentCreature["MaxHP"]
+                    currentCreatureObject.identifier = currentCreature["Identifier"]
+                }
+                currentCreatureObject.currentHp = currentCreature["CurrentHP"]
+                currentCreatureObject.tempHp = currentCreature["TempHP"]
+                currentCreatureObject.conditions = currentCreature["Conditions"]
 
-    get length() {
-        return this.array.length
+                this.array.push(currentCreatureObject)
+            }
+        }
     }
 
     function
     sort() {
         this.array.sort((a, b) => a.init - b.init)
         return this.array
+    }
+
+    length() {
+        return this.array.length
     }
 
     get(index) {
@@ -30,6 +50,19 @@ export class CreatureArray {
 
     delete(index) {
         delete this.array[index]
+        if (this.array.length === 1 && this.array[0] === undefined) {
+            this.array = []
+        }
+    }
+
+    json() {
+        let outputData = []
+        for (let i = 0; i< this.array.length; i++) {
+            let currentCreature = this.array[i].json()
+            currentCreature.Tag = this.array[i].constructor.name
+            outputData.push(currentCreature)
+        }
+        return outputData
     }
 }
 
@@ -56,6 +89,18 @@ class Creature {
         container.createElement("span", [], this.name)
         container.createElement("span", [], this.conditions.join(", "))
         return container
+    }
+
+    json() {
+        return {
+            "Init": this.init,
+            "AC": this.ac,
+            "MaxHP": this.maxHp,
+            "CurrentHP": this.currentHp,
+            "TempHP": this.tempHp,
+            "Name": this.name,
+            "Conditions": this.conditions
+        }
     }
 }
 
@@ -88,11 +133,17 @@ export class Monster extends Creature {
         container.createElement("span", [], this.conditions.join(", "))
         return container
     }
+
+    json() {
+        let superJSON = super.json()
+        superJSON.Identifier = this.identifier
+        return superJSON
+    }
 }
 
 export class ImportedMonster extends Monster {
     constructor(monsterName, monsterData={}) {
-        if (!monsterData) {
+        if (Object.keys(monsterData).length === 0) {
             monsterData = monsters[monsterName];
         }
         super(monsterData["Initiative"], monsterData["HP"], monsterData["Armour"], monsterData["Name"]);
