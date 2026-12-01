@@ -113,9 +113,35 @@ body {
 
 /* Monster Data */
 #monsterData {
-    width: calc(50% - 24px);
-    padding: 8px;
     height: calc(60svh - 16px);
+    background-color: var(--foreground);
+    padding: 8px;
+    width: calc(50% - 24px);
     float: right;
-    background-color: var(--foreground)
+}
+
+#selectedButtons, #activeButtons {
+    width: calc(50% - 8px);
+    float: right;
+    margin: 8px 0
+}
+
+#activeButtons {
+    margin: 0
+}
+
+#selectedButtons, #activeButtons {
+    height: calc(20svh - 16px);
+    display: grid;
+    grid-auto-columns: 1fr;
+    gap: 8px;
+    grid-auto-flow: column;
+}
+
+#selectedButtons {
+
+}
+
+#activeButtons {
+
 }
