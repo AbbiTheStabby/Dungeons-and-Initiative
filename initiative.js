@@ -1,12 +1,21 @@
 import {Creature} from "/creatures.js"
 import {createElement, id} from "/script.js"
 import {} from "/storage.js"
+import monsters from "/monsters.json" with {type:"json"}
 
 let initBox = id("initBox")
 let creatureArray = []
 
 for (let i = 0; i < 20; i++) {
     creatureArray.push(new Creature(i, 1, 1, "Joe"))
+}
+
+function popup() {
+    let overlay = window.document.createElement("div", ["popup"])
+    overlay.addEventListener("click", function() {
+        this.parentElement.removeChild(this.parentElement)
+    })
+    return overlay.createElement("div")
 }
 
 function loadCreatures() {
@@ -68,6 +77,10 @@ window.addEventListener("keydown", function(event) {
             sessionStorage.set("currentlyActive", [])
         }
     }
+})
+
+id("import").addEventListener("click", function(event) {
+    let overlay = popup()
 })
 
 loadCreatures()

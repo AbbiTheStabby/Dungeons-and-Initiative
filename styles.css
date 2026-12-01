@@ -145,3 +145,16 @@ body {
 #activeButtons {
 
 }
+
+/* Popup */
+.popup {
+    position: absolute;
+    background-color: black;
+    opacity: 0.6;
+    display: none;
+    top: 0;
+    left: 0;
+    width: 100svw;
+    height: 100svh;
+    z-index: 1
+}
