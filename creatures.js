@@ -1,7 +1,39 @@
 import {createElement, dice} from "/script.js"
 import monsters from "/monsters.json" with {type:"json"}
 
-export class Creature {
+export class CreatureArray {
+    constructor() {
+        this.array = []
+    }
+
+    get length() {
+        return this.array.length
+    }
+
+    function
+    sort() {
+        this.array.sort((a, b) => a.init - b.init)
+        return this.array
+    }
+
+    get(index) {
+        return this.array[index]
+    }
+
+    /**
+     *
+     * @param {Creature} item
+     */
+    push(item) {
+        this.array.push(item)
+    }
+
+    delete(index) {
+        delete this.array[index]
+    }
+}
+
+class Creature {
     constructor(init, hp, ac, name) {
         this.init = init
         this.ac = ac

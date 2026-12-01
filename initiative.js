@@ -1,10 +1,10 @@
-import {Creature, ImportedMonster} from "/creatures.js"
+import {CreatureArray, ImportedMonster} from "/creatures.js"
 import {createElement, id} from "/script.js"
 import {} from "/storage.js"
 import monsters from "/monsters.json" with {type:"json"}
 
 let initBox = id("initBox")
-let creatureArray = []
+let creatureArray = new CreatureArray()
 
 function popup() {
     let overlay = window.document.body.createElement("div", ["popup"])
@@ -17,7 +17,7 @@ function popup() {
 }
 
 function loadCreatures() {
-    creatureArray = creatureArray.sort((a, b) => a.init - b.init)
+    creatureArray.sort()
     initBox.clear()
 
     function flip(index) {
@@ -31,7 +31,7 @@ function loadCreatures() {
     }
 
     for (let i = 0; i < creatureArray.length; i++) {
-        let creatureObject = initBox.renderCreature(creatureArray[i])
+        let creatureObject = initBox.renderCreature(creatureArray.get(i))
         creatureObject.addEventListener("click", function(event) {
             let thisIndex = Array.from(initBox.children).indexOf(this)
             if (event.ctrlKey) {
@@ -73,6 +73,7 @@ window.addEventListener("keydown", function(event) {
             let selectedCreatures = sessionStorage.get("currentlyActive")
             for (let i = 0; i < selectedCreatures.length; i++) {
                 initBox.children[selectedCreatures[i]].remove()
+                creatureArray.delete(i)
             }
             sessionStorage.set("currentlyActive", [])
         }
@@ -92,5 +93,10 @@ id("import").addEventListener("click", function(event) {
         })
     })
 })
+
+window.addEventListener('beforeunload', function () {
+    localStorage.set("Encounter", creatureArray)
+});
+
 
 loadCreatures()
