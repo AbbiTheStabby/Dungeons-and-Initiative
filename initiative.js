@@ -64,6 +64,33 @@ function loadCreatures() {
                 }
             }
             sessionStorage.set("lastClickedIndex", thisIndex)
+
+            let active = sessionStorage.get("currentlyActive")
+            let activeObjects = []
+            for (let i = 0; i < active.length; i++) {
+                activeObjects.push(creatureArray.get(active[i]))
+            }
+            let selectedMonster
+            let textMessage = "Monster Data Unavailable"
+            if (active.length === 1 && activeObjects[0].constructor.name === "ImportedMonster") {
+                selectedMonster = active[0]
+            } else if (active.length > 1 && activeObjects[0].constructor.name === "ImportedMonster") {
+                let testedElement = activeObjects[0].name
+                if (activeObjects.every((element) => element.name === testedElement)) {
+                    selectedMonster = testedElement
+                } else {
+                    textMessage = "Multiple Monsters Selected"
+                }
+            } else {
+                textMessage = "No Compatible Monsters Selected"
+            }
+            let monsterDataObject = id("monsterData")
+            monsterDataObject.clear()
+            if (selectedMonster) {
+
+            } else {
+                monsterDataObject.createElement("h1", [], textMessage)
+            }
         })
     }
 }
