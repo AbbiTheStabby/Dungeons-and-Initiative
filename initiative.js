@@ -1,4 +1,4 @@
-import {CreatureArray, ImportedMonster} from "/creatures.js"
+import {CreatureArray, ImportedMonster, Monster} from "/creatures.js"
 import {createElement, id} from "/script.js"
 import {} from "/storage.js"
 import monsters from "/monsters.json" with {type:"json"}
@@ -82,19 +82,53 @@ window.addEventListener("keydown", function(event) {
     }
 })
 
-id("import").addEventListener("click", function(event) {
+id("import").addEventListener("click", function() {
     let overlay = popup()
     let scrollbox = overlay.createElement("div", ["popup-scrollbox"])
     Object.entries(monsters).forEach(([name, data]) => {
         scrollbox.createElement("div", [], name).addEventListener("click", function(event) {
             creatureArray.push(new ImportedMonster(name, data))
             if (!event.shiftKey) {
-                window.document.body.removeChild(this.parentElement.parentElement.parentElement)
+                window.document.body.removeChild(overlay.parentElement)
                 loadCreatures()
             }
         })
     })
 })
 
+id("addMonster").addEventListener("click", function() {
+    let overlay = popup()
+    const monsterData = {"Initiative": "initiative", "Health": "health", "Armour Class": "armour", "Name": "name", "Unique Identifier": "identifier"}
+    Object.entries(monsterData).forEach(([text, id]) => {
+        overlay.createElement("label", [], text + ": ").setAttribute("for", id)
+        overlay.createElement("input", [], "", id).type = "textbox"
+    })
+    overlay.createElement("button", [], "Add Monster").addEventListener("click", function() {
+        let armour = parseInt(id("armour").value)
+        if (!isNaN(armour)) {
+            let health = id("health").value
+            if (health.search("\dd\d+\d") || !isNaN(parseInt(health))) {
+                let initiative = id("initiative").value
+                let initBonus
+                let initStatic
+                if (initiative.search("\\+\\d") || initiative.search("-\\d")) {
+                    initBonus = parseInt(initiative)
+                } else if (!isNaN(parseInt(initiative))) {
+                    initStatic = parseInt(initiative)
+                    initBonus = 0
+                }
+                if (initBonus) {
+                    let newMonster = new Monster(initBonus, health, armour, id("name").value, id("identifier").value)
+                    if (initStatic) {
+                        newMonster.init = initStatic
+                    }
+                    creatureArray.push(newMonster)
+                    loadCreatures()
+                    window.document.body.removeChild(overlay.parentElement)
+                }
+            }
+        }
+    })
+})
 
 loadCreatures()
