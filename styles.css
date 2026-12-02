@@ -26,6 +26,19 @@ body {
     font-size: 0.83vw;
 }
 
+button {
+    background-color: var(--foreground);
+    border: none;
+}
+
+button:hover {
+    background-color: var(--fronterground);
+}
+
+button:active {
+    background-color: var(--navbar);
+}
+
 #initBox {
     float: left;
     width: 50%;
