@@ -149,6 +149,55 @@ export class ImportedMonster extends Monster {
         super(monsterData["Initiative"], monsterData["HP"], monsterData["Armour"], monsterData["Name"]);
         this.data = monsterData
     }
+
+    function
+    statblock(parent) {
+        parent.createElement("h1", [], this.name)
+        let sizetext
+        if (this.data.Size.length === 1) {
+            sizetext = this.data.Size[0]
+        } else if (this.data.Size.length === 2) {
+            sizetext = this.data.Size.join(" or ")
+        } else {
+            sizetext = this.data.Size[0] + " to " + this.data.Size.slice(-1)
+        }
+        parent.createElement("h4", [], `${sizetext} ${this.data.Type}, ${this.data.Alignment}`)
+
+        let speedText
+        Object.entries(this.data.Speed).forEach(([movement, speed]) => {
+            if (movement === "Walk") {
+                speedText = `${speed} ft.`
+            } else {
+                speedText += `, ${movement} ${speed} ft.`
+            }
+        })
+
+        Object.entries({
+            "AC": this.data.Armour,
+            "HP": `${this.data.HP[0]}d${this.data.HP[1]} + ${this.data.HP[2]}`,
+            "Speed": speedText,
+            "Initiative": this.data.Initiative > 0 ? `+${this.data.Initiative} (${10 + this.data.Initiative})` : `${this.data.Initiative} (${10 + this.data.Initiative})`,
+        }).forEach(([key, value]) => {
+            parent.createElement("strong", [], `${key} `)
+            parent.createElement("span", [], value)
+            parent.break()
+        })
+
+        let statTable = parent.createElement("table")
+        let titleRow = statTable.createElement("tr")
+        titleRow.createElement("th", [], "Name")
+        titleRow.createElement("th", [], "Stat")
+        titleRow.createElement("th", [], "Mod")
+        titleRow.createElement("th", [], "Save")
+        Object.entries(this.data.Stats).forEach(([stat, amounts]) => {
+            let statRow = statTable.createElement("tr")
+            statRow.createElement("td", [], stat)
+            for (let i = 0; i < amounts.length; i++) {
+                statRow.createElement("td", [], amounts[i])
+            }
+        })
+
+    }
 }
 
 /**
