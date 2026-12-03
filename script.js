@@ -38,6 +38,12 @@ HTMLElement.prototype.clear = function(amountLeft = 0) {
     }
 }
 
+HTMLElement.prototype.break = function(amount = 1) {
+    for (let i = 0; i < amount; i++) {
+        this.createElement("br")
+    }
+}
+
 export function id(ObjectID) {
     return document.getElementById(ObjectID)
 }
