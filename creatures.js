@@ -214,6 +214,16 @@ export class ImportedMonster extends Monster {
                 parent.createElement("span", [], `${senseName} ${senseRange} ft, `)
             }
         })
+        parent.break()
+
+        parent.createElement("strong", [], "Languages ")
+        Object.entries(this.data.Senses).forEach(([langName, langRange]) => {
+            if (langRange === 0) {
+                parent.createElement("span", [], langName + " ")
+            } else {
+                parent.createElement("span", [], `${langName} ${langRange} ft `)
+            }
+        })
 
     }
 }
