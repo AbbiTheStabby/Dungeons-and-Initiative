@@ -206,6 +206,15 @@ export class ImportedMonster extends Monster {
             parent.break()
         })
 
+        parent.createElement("strong", [], "Senses ")
+        Object.entries(this.data.Senses).forEach(([senseName, senseRange]) => {
+            if (senseName === "Passive perception") {
+                parent.createElement("span", [], `${senseName} ${senseRange}`)
+            } else {
+                parent.createElement("span", [], `${senseName} ${senseRange} ft, `)
+            }
+        })
+
     }
 }
 
