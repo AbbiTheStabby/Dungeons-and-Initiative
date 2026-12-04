@@ -142,7 +142,12 @@ button:active {
     width: calc(50% - 8px);
 }
 
-#monsterData div {
+#monsterData:not(:has(div)) {
+    text-align: center;
+    align-content: center;
+}
+
+#monsterData > div {
     margin: 8px
 }
 
