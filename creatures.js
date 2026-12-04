@@ -224,6 +224,11 @@ export class ImportedMonster extends Monster {
                 parent.createElement("span", [], `${langName} ${langRange} ft `)
             }
         })
+        parent.break()
+
+        parent.createElement("strong", [], "CR ")
+        parent.createElement("span", [], `${this.data.CR >= 1 ? this.data.CR : "1/" + 1 / this.data.CR} (XP ${this.data.XP}; PB +${this.data.PB})`)
+        parent.break()
 
     }
 }
