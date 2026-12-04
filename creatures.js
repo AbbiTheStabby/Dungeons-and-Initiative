@@ -230,6 +230,14 @@ export class ImportedMonster extends Monster {
         parent.createElement("span", [], `${this.data.CR >= 1 ? this.data.CR : "1/" + 1 / this.data.CR} (XP ${this.data.XP}; PB +${this.data.PB})`)
         parent.break()
 
+        Object.entries(this.data.Features).forEach(([category, features]) => {
+            parent.createElement("h2", [], category)
+            Object.entries(features).forEach(([featureName, featuresText]) => {
+                parent.createElement("strong", [], featureName + " ")
+                parent.createElement("span", [], featuresText)
+                parent.break()
+            })
+        })
     }
 }
 
