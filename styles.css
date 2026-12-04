@@ -131,6 +131,19 @@ button:active {
     padding: 8px;
     width: calc(50% - 24px);
     float: right;
+    transition: 0s
+}
+
+#monsterData:has(div) {
+    padding: 0;
+    overflow-y: scroll;
+    height: 60svh;
+    scrollbar-color: var(--text) var(--foreground);
+    width: calc(50% - 8px);
+}
+
+#monsterData div {
+    margin: 8px
 }
 
 #selectedButtons, #activeButtons {
