@@ -85,6 +85,10 @@ export class ArrayPlus {
             this.array = []
         }
     }
+
+    join(connector=" ") {
+        return this.array.join(connector)
+    }
 }
 
 export class UniqueArray extends ArrayPlus {
