@@ -57,8 +57,8 @@ export function dice(size=20, amount=1) {
 }
 
 export class ArrayPlus {
-    constructor() {
-        this.array = []
+    constructor(baseData=[]) {
+        this.array = baseData
     }
 
     function
@@ -88,8 +88,23 @@ export class ArrayPlus {
 }
 
 export class UniqueArray extends ArrayPlus {
-    constructor() {
-        super();
+    constructor(unfilteredData=[]) {
+        super([]);
+        if (unfilteredData.length > 0) {
+            let lowercaseArray
+            for (let i = 0; i < unfilteredData.length; i++) {
+                lowercaseArray.push(unfilteredData[i].lower())
+            }
+            let filteredArray = []
+            let lowercaseFilteredArray = []
+            for (let i = 0; i < lowercaseArray.length; i++) {
+                if (!lowercaseFilteredArray.contains(lowercaseArray[i])) {
+                    filteredArray.push(unfilteredData[i])
+                    lowercaseFilteredArray.push(lowercaseArray[i])
+                }
+            }
+            this.array = filteredArray
+        }
     }
 
     function

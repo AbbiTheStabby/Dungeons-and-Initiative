@@ -1,4 +1,4 @@
-import {ArrayPlus, createElement, dice, GayArray} from "/script.js"
+import {ArrayPlus, createElement, dice, ArrayPlus, UniqueArray} from "/script.js"
 import monsters from "/monsters.json" with {type:"json"}
 
 export class CreatureArray extends ArrayPlus {
@@ -19,7 +19,7 @@ export class CreatureArray extends ArrayPlus {
                 }
                 currentCreatureObject.currentHp = currentCreature["CurrentHP"]
                 currentCreatureObject.tempHp = currentCreature["TempHP"]
-                currentCreatureObject.conditions = currentCreature["Conditions"]
+                currentCreatureObject.conditions = new UniqueArray(currentCreature["Conditions"])
 
                 this.array.push(currentCreatureObject)
             }
@@ -50,7 +50,7 @@ class Creature {
         this.currentHp = hp
         this.tempHp = 0
         this.name = name
-        this.conditions = []
+        this.conditions = new UniqueArray
     }
 
     function
