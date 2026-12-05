@@ -1,4 +1,4 @@
-import {ArrayPlus, createElement, dice, ArrayPlus, UniqueArray} from "/script.js"
+import {ArrayPlus, createElement, dice, UniqueArray} from "/script.js"
 import monsters from "/monsters.json" with {type:"json"}
 
 export class CreatureArray extends ArrayPlus {
