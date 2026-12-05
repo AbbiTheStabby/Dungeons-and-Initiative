@@ -55,3 +55,34 @@ export function dice(size=20, amount=1) {
     }
     return total
 }
+
+export class ArrayPlus {
+    constructor() {
+        this.array = []
+    }
+
+    function
+    length() {
+        return this.array.length
+    }
+
+    sort(func=(a, b) => a - b) {
+        this.array.sort(func)
+        return this.array
+    }
+
+    get(index) {
+        return this.array[index]
+    }
+
+    push(item) {
+        this.array.push(item)
+    }
+
+    delete(index) {
+        delete this.array[index]
+        if (this.array.length === 1 && this.array[0] === undefined) {
+            this.array = []
+        }
+    }
+}

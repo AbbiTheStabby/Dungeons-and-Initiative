@@ -1,9 +1,9 @@
-import {createElement, dice} from "/script.js"
+import {ArrayPlus, createElement, dice, GayArray} from "/script.js"
 import monsters from "/monsters.json" with {type:"json"}
 
-export class CreatureArray {
+export class CreatureArray extends ArrayPlus {
     constructor(jsonData) {
-        this.array = []
+        super();
         if (jsonData) {
             for (let i = 0; i < jsonData.length; i++) {
                 let currentCreature = jsonData[i]
@@ -28,31 +28,7 @@ export class CreatureArray {
 
     function
     sort() {
-        this.array.sort((a, b) => a.init - b.init)
-        return this.array
-    }
-
-    length() {
-        return this.array.length
-    }
-
-    get(index) {
-        return this.array[index]
-    }
-
-    /**
-     *
-     * @param {Creature} item
-     */
-    push(item) {
-        this.array.push(item)
-    }
-
-    delete(index) {
-        delete this.array[index]
-        if (this.array.length === 1 && this.array[0] === undefined) {
-            this.array = []
-        }
+        super.sort((a, b) => a.init - b.init)
     }
 
     json() {
