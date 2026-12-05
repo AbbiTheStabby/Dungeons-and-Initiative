@@ -151,6 +151,24 @@ button:active {
     margin: 8px
 }
 
+#monsterData > div table {
+    width: 100%;
+    margin: 8px 0;
+}
+
+#monsterData > div table td, #monsterData > div table th {
+    text-align: center;
+    width: 25%;
+}
+
+#monsterData > div table tr:nth-child(2n) {
+    background-color: var(--navbar);
+}
+
+#monsterData > div table tr:nth-child(2n-1) {
+    background-color: var(--midground);
+}
+
 #selectedButtons, #activeButtons {
     width: calc(50% - 8px);
     float: right;
