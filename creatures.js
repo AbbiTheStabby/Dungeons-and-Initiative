@@ -80,6 +80,7 @@ class Creature {
     }
 
     harm(damage) {
+        damage = parseInt(damage)
         if (this.tempHp > damage) {
             this.tempHp -= damage
         } else {
@@ -96,14 +97,14 @@ class Creature {
     }
 
     heal(health) {
-        this.currentHp += health
+        this.currentHp += parseInt(health)
         if (this.currentHp > this.maxHp) {
             this.currentHp = this.maxHp
         }
     }
 
     temp(amount) {
-        this.tempHp = amount
+        this.tempHp = parseInt(amount)
     }
 }
 
