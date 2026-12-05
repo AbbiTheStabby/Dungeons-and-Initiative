@@ -102,6 +102,33 @@ class Creature {
             "Conditions": this.conditions
         }
     }
+
+    harm(damage) {
+        if (this.tempHp > damage) {
+            this.tempHp -= damage
+        } else {
+            damage -= this.tempHp
+            this.tempHp = 0
+            this.currentHp -= damage
+            if (this.currentHp <= 0) {
+                this.currentHp = 0
+                this.conditions.push("Dead")
+            } else if (this.currentHp < this.maxHp / 2) {
+                this.conditions.push("Bloodied")
+            }
+        }
+    }
+
+    heal(health) {
+        this.currentHp += health
+        if (this.currentHp > this.maxHp) {
+            this.currentHp = this.maxHp
+        }
+    }
+
+    temp(amount) {
+        this.tempHp = amount
+    }
 }
 
 export class Monster extends Creature {
