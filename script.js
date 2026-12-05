@@ -86,3 +86,20 @@ export class ArrayPlus {
         }
     }
 }
+
+export class UniqueArray extends ArrayPlus {
+    constructor() {
+        super();
+    }
+
+    function
+    push(item) {
+        let lowercaseArray
+        for (let i = 0; i < this.length(); i++) {
+            lowercaseArray.push(this.array[i].lower())
+        }
+        if (!lowercaseArray.contains(item.lower())) {
+            super.push(item)
+        }
+    }
+}
