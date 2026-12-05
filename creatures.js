@@ -58,10 +58,7 @@ class Creature {
         let container = createElement("div")
         container.createElement("span", [], this.init)
         container.createElement("span", [], this.ac)
-        if (this.tempHp > 0) {
-            container.createElement("span", [], `${this.currentHp} + ${this.tempHp} / ${this.maxHp}`)
-        }
-        container.createElement("span", [], `${this.currentHp} / ${this.maxHp}`)
+        container.createElement("span", [], this.tempHp > 0 ? `${this.currentHp} + ${this.tempHp} / ${this.maxHp}` : `${this.currentHp} / ${this.maxHp}`)
         container.createElement("span", [], this.name)
         container.createElement("span", [], this.conditions.join(", "))
         return container
@@ -125,10 +122,7 @@ export class Monster extends Creature {
         let container = createElement("div")
         container.createElement("span", [], this.init)
         container.createElement("span", [], this.ac)
-        if (this.tempHp > 0) {
-            container.createElement("span", [], `${this.currentHp} + ${this.tempHp} / ${this.maxHp}`)
-        }
-        container.createElement("span", [], `${this.currentHp} / ${this.maxHp}`)
+        container.createElement("span", [], this.tempHp > 0 ? `${this.currentHp} + ${this.tempHp} / ${this.maxHp}` : `${this.currentHp} / ${this.maxHp}`)
         let identifier = this.identifier
         if (identifier && identifier[0] !== " ") {
             identifier = ` (${identifier})`
