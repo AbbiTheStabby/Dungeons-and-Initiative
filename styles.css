@@ -195,6 +195,30 @@ button:active {
 
 }
 
+#healthButtons input {
+    width: 60%;
+    float: left;
+    padding: 0;
+    margin: 0;
+    border: none;
+    height: 100%;
+    background-color: var(--navbar);
+    text-align: center;
+    font-size: 3rem;
+}
+
+#healthButtons button {
+    width: calc(40% - 8px);
+    height: calc((100% - 16px) / 3);
+    padding: 0;
+    float: right;
+    margin-left: 8px
+}
+
+#healthButtons button:nth-child(3) {
+    margin: 8px 0 8px 8px
+}
+
 /* Popup */
 .popup {
     position: absolute;

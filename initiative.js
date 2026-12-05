@@ -158,4 +158,24 @@ id("addMonster").addEventListener("click", function() {
     })
 })
 
+let healthInput = id("healthInput")
+id("healButton").addEventListener("click", function() {
+    for (let i = 0; i < sessionStorage.get("currentlyActive").length; i++) {
+        creatureArray.get(sessionStorage.get("currentlyActive")[i]).heal(healthInput.value)
+    }
+    loadCreatures()
+})
+id("harmButton").addEventListener("click", function() {
+    for (let i = 0; i < sessionStorage.get("currentlyActive").length; i++) {
+        creatureArray.get(sessionStorage.get("currentlyActive")[i]).harm(healthInput.value)
+    }
+    loadCreatures()
+})
+id("tempButton").addEventListener("click", function() {
+    for (let i = 0; i < sessionStorage.get("currentlyActive").length; i++) {
+        creatureArray.get(sessionStorage.get("currentlyActive")[i]).temp(healthInput.value)
+    }
+    loadCreatures()
+})
+
 loadCreatures()
