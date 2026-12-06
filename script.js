@@ -4,17 +4,20 @@
  * @param {String[]} classes
  * @param {String} textContent
  * @param {String} id
+ * @param {Boolean} useInnerHTML
  * @returns {HTMLElement}
  */
-export function createElement(tag, classes = [], textContent = "", id="") {
+export function createElement(tag, classes = [], textContent = "", id="", useInnerHTML = false) {
     let element = document.createElement(tag)
-    for (let i = 0; i < classes.length; i++) {
-        element.classList.add(classes[i])
-    }
+    for (let i = 0; i < classes.length; i++) { element.classList.add(classes[i]) }
     if (textContent) {
-        element.textContent = String(textContent)
+        if (useInnerHTML) {
+            element.innerHTML = String(textContent)
+        } else {
+            element.textContent = String(textContent)
+        }
     }
-    element.id = id
+    if (id) { element.id = id }
     return element
 }
 
@@ -24,10 +27,11 @@ export function createElement(tag, classes = [], textContent = "", id="") {
  * @param {String[]} classes
  * @param {String} textContent
  * @param {String} id
+ * @param {Boolean} useInnerHTML
  * @returns {HTMLElement}
  * */
-HTMLElement.prototype.createElement = function(tag, classes = [], textContent="", id="") {
-    let element = createElement(tag, classes, textContent, id)
+HTMLElement.prototype.createElement = function(tag, classes = [], textContent="", id="", useInnerHTML = false) {
+    let element = createElement(tag, classes, textContent, id, useInnerHTML)
     this.appendChild(element)
     return element
 }
