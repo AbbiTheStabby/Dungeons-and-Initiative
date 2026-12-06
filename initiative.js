@@ -16,6 +16,9 @@ function popup() {
     return overlay.createElement("div")
 }
 
+sessionStorage.set("lastClickedIndex", -1)
+sessionStorage.set("currentlyActive", [])
+
 function loadCreatures() {
     creatureArray.sort()
     localStorage.set("Encounter", creatureArray.json())
@@ -40,7 +43,7 @@ function loadCreatures() {
             } else if (event.shiftKey) {
                 let start
                 let end
-                let lastClicked = sessionStorage.get("lastClickedIndex", i)
+                let lastClicked = sessionStorage.get("lastClickedIndex")
                 if (lastClicked > thisIndex) {
                     start = thisIndex
                     end = lastClicked - 1
