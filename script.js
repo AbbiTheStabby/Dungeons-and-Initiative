@@ -101,12 +101,12 @@ export class UniqueArray extends ArrayPlus {
         if (unfilteredData.length > 0) {
             let lowercaseArray
             for (let i = 0; i < unfilteredData.length; i++) {
-                lowercaseArray.push(unfilteredData[i].lower())
+                lowercaseArray.push(unfilteredData[i].toLowerCase())
             }
             let filteredArray = []
             let lowercaseFilteredArray = []
             for (let i = 0; i < lowercaseArray.length; i++) {
-                if (!lowercaseFilteredArray.contains(lowercaseArray[i])) {
+                if (!lowercaseFilteredArray.includes(lowercaseArray[i])) {
                     filteredArray.push(unfilteredData[i])
                     lowercaseFilteredArray.push(lowercaseArray[i])
                 }
@@ -117,11 +117,11 @@ export class UniqueArray extends ArrayPlus {
 
     function
     push(item) {
-        let lowercaseArray
+        let lowercaseArray = []
         for (let i = 0; i < this.length(); i++) {
-            lowercaseArray.push(this.array[i].lower())
+            lowercaseArray.push(this.array[i].toLowerCase())
         }
-        if (!lowercaseArray.contains(item.lower())) {
+        if (!lowercaseArray.includes(item.toLowerCase())) {
             super.push(item)
         }
     }
