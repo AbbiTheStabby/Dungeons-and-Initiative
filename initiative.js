@@ -6,7 +6,7 @@ import monsters from "/monsters.json" with {type:"json"}
 let initBox = id("initBox")
 let creatureArray = new CreatureArray(localStorage.get("Encounter"))
 
-function popup() {
+function overlay() {
     let overlay = window.document.body.createElement("div", ["popup"])
     overlay.addEventListener("click", function(event) {
         if (event.target === overlay) {
@@ -113,7 +113,7 @@ window.addEventListener("keydown", function(event) {
 })
 
 id("import").addEventListener("click", function() {
-    let overlay = popup()
+    let overlay = overlay()
     let scrollbox = overlay.createElement("div", ["popup-scrollbox"])
     Object.entries(monsters).forEach(([name, data]) => {
         scrollbox.createElement("div", [], name).addEventListener("click", function(event) {
@@ -127,7 +127,7 @@ id("import").addEventListener("click", function() {
 })
 
 id("addMonster").addEventListener("click", function() {
-    let overlay = popup()
+    let overlay = overlay()
     const monsterData = {"Initiative": "initiative", "Health": "health", "Armour Class": "armour", "Name": "name", "Unique Identifier": "identifier"}
     Object.entries(monsterData).forEach(([text, id]) => {
         overlay.createElement("label", [], text + ": ").setAttribute("for", id)
