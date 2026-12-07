@@ -1,0 +1,40 @@
+.popup-bar {
+    position: absolute;
+    width: 100vw;
+    bottom: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.popup {
+    background-color: var(--navbar);
+    color: var(--minor-text);
+    padding-top: 8px;
+    margin: 8px -208px 8px 8px;
+    width: 200px;
+    text-align: center;
+    cursor: pointer;
+    transition: margin-right 1s;
+    pointer-events: initial;
+}
+
+.popup span {
+    padding: 8px;
+}
+
+.progress-bar {
+    height: 8px;
+    width: 200px;
+    margin-top: 8px;
+    background-color: var(--primary);
+    user-select: none;
+}
+
+.progress {
+    background-color: var(--secondary);
+    height: 8px;
+    transition: width 5s ease-out;
+    width: 0;
+}
