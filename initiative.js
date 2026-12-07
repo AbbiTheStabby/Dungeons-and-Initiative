@@ -2,6 +2,7 @@ import {CreatureArray, ImportedMonster, Monster} from "/creatures.js"
 import {createElement, id} from "/script.js"
 import {} from "/storage.js"
 import monsters from "/monsters.json" with {type:"json"}
+import {popup} from "./popup.js";
 
 let initBox = id("initBox")
 let creatureArray = new CreatureArray(localStorage.get("Encounter"))
