@@ -52,14 +52,6 @@ export function id(ObjectID) {
     return document.getElementById(ObjectID)
 }
 
-export function dice(size=20, amount=1) {
-    let total = 0
-    for (let i = 0; i < amount; i++) {
-        total += Math.floor(Math.random() * size) + 1
-    }
-    return total
-}
-
 export class ArrayPlus {
     constructor(baseData=[]) {
         this.array = baseData

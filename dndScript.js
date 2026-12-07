@@ -1,8 +1,12 @@
-import {createElement} from "./script.js"
-import {popup} from "./popup.js";
+import {createElement} from "/script.js"
+import {popup} from "/popup.js";
 
-export function roll(sides=20) {
-    return Math.floor(Math.random() * sides) + 1
+export function roll(sides=20, amount=1) {
+    let total = 0
+    for (let i = 0; i < amount; i++) {
+        total +=  Math.floor(Math.random() * sides) + 1
+    }
+    return total
 }
 
 export function createDiceElement(amount=1, size=20, bonus=0, descriptor="") {
