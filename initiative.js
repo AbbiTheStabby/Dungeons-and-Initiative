@@ -8,13 +8,13 @@ let initBox = id("initBox")
 let creatureArray = new CreatureArray(localStorage.get("Encounter"))
 
 function overlay() {
-    let overlay = window.document.body.createElement("div", ["popup"])
-    overlay.addEventListener("click", function(event) {
-        if (event.target === overlay) {
+    let overlayObject = window.document.body.createElement("div", ["popup"])
+    overlayObject.addEventListener("click", function(event) {
+        if (event.target === overlayObject) {
             this.parentElement.removeChild(this)
         }
     })
-    return overlay.createElement("div")
+    return overlayObject.createElement("div")
 }
 
 sessionStorage.set("lastClickedIndex", -1)
@@ -114,13 +114,13 @@ window.addEventListener("keydown", function(event) {
 })
 
 id("import").addEventListener("click", function() {
-    let overlay = overlay()
-    let scrollbox = overlay.createElement("div", ["popup-scrollbox"])
+    let overlayObject = overlay()
+    let scrollbox = overlayObject.createElement("div", ["popup-scrollbox"])
     Object.entries(monsters).forEach(([name, data]) => {
         scrollbox.createElement("div", [], name).addEventListener("click", function(event) {
             creatureArray.push(new ImportedMonster(name, data))
             if (!event.shiftKey) {
-                window.document.body.removeChild(overlay.parentElement)
+                window.document.body.removeChild(overlayObject.parentElement)
                 loadCreatures()
             }
         })
