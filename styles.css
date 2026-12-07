@@ -18,7 +18,8 @@
     font-family: "Noto Sans", "Segoe UI", sans-serif;
     caret-color: transparent;
     transition: 0.25s;
-    scrollbar-color: var(--text) var(--background)
+    scrollbar-color: var(--text) var(--background);
+    overflow: hidden
 }
 
 body {
@@ -219,8 +220,8 @@ button:active {
     margin: 8px 0 8px 8px
 }
 
-/* Popup */
-.popup {
+/* Overlay */
+.overlay {
     position: absolute;
     background-color: hsla(0, 0%, 5%, .7);
     top: 0;
@@ -230,7 +231,7 @@ button:active {
     z-index: 1
 }
 
-.popup > div {
+.overlay > div {
     background-color: var(--foreground);
     width: 86%;
     height: 86%;
@@ -238,7 +239,7 @@ button:active {
     opacity: 1
 }
 
-.popup-scrollbox {
+.overlay-scrollbox {
     overflow-y: scroll;
     height: calc(86svh - 16px);
     padding: 8px;

@@ -8,7 +8,7 @@ let initBox = id("initBox")
 let creatureArray = new CreatureArray(localStorage.get("Encounter"))
 
 function overlay() {
-    let overlayObject = window.document.body.createElement("div", ["popup"])
+    let overlayObject = window.document.body.createElement("div", ["overlay"])
     overlayObject.addEventListener("click", function(event) {
         if (event.target === overlayObject) {
             this.parentElement.removeChild(this)
