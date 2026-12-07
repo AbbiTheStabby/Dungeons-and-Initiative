@@ -1,4 +1,5 @@
-import {ArrayPlus, createElement, dice, UniqueArray} from "/script.js"
+import {ArrayPlus, createElement, UniqueArray} from "/script.js"
+import {roll, createTestElement} from "/Dungeons-and-Initiative/dndScript.js";
 import monsters from "/monsters.json" with {type:"json"}
 
 export class CreatureArray extends ArrayPlus {
@@ -109,11 +110,11 @@ export class Monster extends Creature {
     constructor(initBonus, health, ac, name, identifier="") {
         let hp
         if (Array.isArray(health)) {
-            hp = dice(health[0], health[1]) + health[2]
+            hp = roll(health[0], health[1]) + health[2]
         } else {
             hp = parseInt(health)
         }
-        super(dice() + initBonus, hp, ac, name);
+        super(roll() + initBonus, hp, ac, name);
         this.identifier = identifier
     }
 
@@ -191,7 +192,11 @@ export class ImportedMonster extends Monster {
             let statRow = statTable.createElement("tr")
             statRow.createElement("td", [], stat)
             for (let i = 0; i < amounts.length; i++) {
-                statRow.createElement("td", [], amounts[i])
+                if (i > 0) {
+                    statRow.createElement("td").appendChild(createTestElement(parseInt(amounts[i]), stat))
+                } else {
+                    statRow.createElement("td", [], amounts[i])
+                }
             }
         })
 

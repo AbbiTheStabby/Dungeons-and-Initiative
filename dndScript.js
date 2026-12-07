@@ -21,3 +21,9 @@ export function createDiceElement(amount=1, size=20, bonus=0, descriptor="") {
     })
     return element
 }
+
+export function createTestElement(bonus=0, descriptor="") {
+    let element = createDiceElement(1, 20, bonus, descriptor)
+    element.textContent = "+" + bonus
+    return element
+}
