@@ -208,14 +208,16 @@ export class ImportedMonster extends Monster {
             }
         })
 
-        Object.entries(this.data.Damage).forEach(([result, damageTypes]) => {
-            parent.createElement("strong", [], result + " ")
-            parent.createElement("span", [], damageTypes[0])
-            for (let i = 1; i < damageTypes.length; i++) {
-                parent.createElement("span", [], ", " + damageTypes[i])
-            }
-            parent.break()
-        })
+        if (this.data.Damage) {
+            Object.entries(this.data.Damage).forEach(([result, damageTypes]) => {
+                parent.createElement("strong", [], result + " ")
+                parent.createElement("span", [], damageTypes[0])
+                for (let i = 1; i < damageTypes.length; i++) {
+                    parent.createElement("span", [], ", " + damageTypes[i])
+                }
+                parent.break()
+            })
+        }
 
         parent.createElement("strong", [], "Senses ")
         Object.entries(this.data.Senses).forEach(([senseName, senseRange]) => {
