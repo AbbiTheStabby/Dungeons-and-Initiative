@@ -88,6 +88,9 @@ class Creature {
             if (this.currentHp <= 0) {
                 this.currentHp = 0
                 this.conditions.push("Dead")
+                if (this.conditions.includes("Bloodied")) {
+                    this.conditions.remove("Bloodied")
+                }
             } else if (this.currentHp < this.maxHp / 2) {
                 this.conditions.push("Bloodied")
             }
