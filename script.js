@@ -130,3 +130,11 @@ export function sum(array) {
 Array.prototype.sum = function () {
     return sum(this)
 }
+
+export function getQuery(key=null) {
+    if (key) {
+        return new URLSearchParams(location.search).get(key)
+    } else {
+        return new URLSearchParams(location.search)
+    }
+}
