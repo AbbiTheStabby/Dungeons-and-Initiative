@@ -99,6 +99,10 @@ export class ArrayPlus {
         }
         return false
     }
+
+    array() {
+        return this.array
+    }
 }
 
 export class UniqueArray extends ArrayPlus {
