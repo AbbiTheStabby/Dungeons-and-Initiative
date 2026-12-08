@@ -109,7 +109,7 @@ export class UniqueArray extends ArrayPlus {
     constructor(unfilteredData=[]) {
         super([]);
         if (unfilteredData.length > 0) {
-            let lowercaseArray
+            let lowercaseArray = []
             for (let i = 0; i < unfilteredData.length; i++) {
                 lowercaseArray.push(unfilteredData[i].toLowerCase())
             }
