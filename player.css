@@ -40,3 +40,7 @@ body {
     font-weight: bold;
     padding: 8px 4px
 }
+
+#playerMonsterTable > div:not(:first-child) > span {
+    border-color: var(--sub-text)
+}
