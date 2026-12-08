@@ -93,7 +93,7 @@ export class ArrayPlus {
     remove(item) {
         for (let i = 0; i < this.array.length; i++) {
             if (this.array[i] === item) {
-                this.array.delete(i)
+                this.delete(i)
                 return true
             }
         }
