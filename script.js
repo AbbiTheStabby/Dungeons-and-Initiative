@@ -89,6 +89,16 @@ export class ArrayPlus {
     includes(item) {
         return this.array.includes(item)
     }
+
+    remove(item) {
+        for (let i = 0; i < this.array.length; i++) {
+            if (this.array[i] === item) {
+                this.array.delete(i)
+                return true
+            }
+        }
+        return false
+    }
 }
 
 export class UniqueArray extends ArrayPlus {
