@@ -73,7 +73,7 @@ class Creature {
             "CurrentHP": this.currentHp,
             "TempHP": this.tempHp,
             "Name": this.name,
-            "Conditions": this.conditions
+            "Conditions": this.conditions.raw()
         }
     }
 
