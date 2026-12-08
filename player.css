@@ -1,0 +1,42 @@
+body {
+    margin: 0
+}
+
+#playerMonsterTable {
+    --context-columns: 0
+}
+
+#playerMonsterTable > div {
+    display: grid;
+    grid-template-columns: 1fr 3fr repeat(var(--context-columns), 1fr) 5fr;
+    text-align: center;
+}
+
+.columnFallback {
+    grid-template-columns: 1fr 3fr 5fr !important;
+}
+
+#playerMonsterTable > div > span {
+    border-width: 0 1px 1px 0;
+    border-style: solid;
+    border-color: var(--minor-text);
+    text-align: center;
+    padding: 4px;
+}
+
+#playerMonsterTable > div > span:last-child {
+    border-width: 0 0 1px 0 !important;
+}
+
+#playerMonsterTable > div:last-child > span {
+    border-width: 0 1px 0 0;
+}
+
+#playerMonsterTable > div:first-child > span {
+    border-width: 0 1px 1px 0;
+    border-style: solid;
+    border-color: var(--minor-text);
+    background-color: var(--navbar);
+    font-weight: bold;
+    padding: 8px 4px
+}
