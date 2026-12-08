@@ -85,27 +85,32 @@ class Creature {
             damage -= this.tempHp
             this.tempHp = 0
             this.currentHp -= damage
-            if (this.currentHp <= 0) {
-                this.currentHp = 0
-                this.conditions.push("Dead")
-                if (this.conditions.includes("Bloodied")) {
-                    this.conditions.remove("Bloodied")
-                }
-            } else if (this.currentHp < this.maxHp / 2) {
-                this.conditions.push("Bloodied")
-            }
+            this.healthCheck()
         }
     }
 
     heal(health) {
         this.currentHp += parseInt(health)
-        if (this.currentHp > this.maxHp) {
-            this.currentHp = this.maxHp
-        }
+        this.healthCheck()
     }
 
     temp(amount) {
         this.tempHp = parseInt(amount)
+    }
+
+    healthCheck() {
+        if (this.currentHp <= 0) {
+            this.currentHp = 0
+            this.conditions.remove("Bloodied")
+            this.conditions.push("Dead")
+        } else if (this.currentHp < this.maxHp / 2) {
+            this.conditions.remove("Dead")
+            this.conditions.push("Bloodied")
+        } else if (this.currentHp > this.maxHp) {
+            this.currentHp = this.maxHp
+            this.conditions.remove("Bloodied")
+            this.conditions.remove("Dead")
+        }
     }
 }
 
