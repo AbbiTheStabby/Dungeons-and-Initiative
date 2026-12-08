@@ -182,4 +182,12 @@ id("tempButton").addEventListener("click", function() {
     loadCreatures()
 })
 
+let showAC = id("showAC")
+let showHealth = id("showHealth")
+id("openPlayerScreen").addEventListener("click", function(event) {
+    if (event.target === this) {
+        window.open(`player.html?ac=${showAC.checked}&health=${showHealth.checked}`)
+    }
+})
+
 loadCreatures()
