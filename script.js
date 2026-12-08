@@ -100,7 +100,7 @@ export class ArrayPlus {
         return false
     }
 
-    array() {
+    raw() {
         return this.array
     }
 }
