@@ -36,45 +36,83 @@ HTMLElement.prototype.createElement = function(tag, classes = [], textContent=""
     return element
 }
 
+/**
+ * Clears all children of this element, leaving the first {amountLeft}
+ * @param {Number} amountLeft
+ */
 HTMLElement.prototype.clear = function(amountLeft = 0) {
     while (this.children.length > amountLeft) {
         this.removeChild(this.firstChild)
     }
 }
 
+/**
+ * Adds {amount} linebreaks to this element
+ * @param {Number} amount
+ */
 HTMLElement.prototype.break = function(amount = 1) {
     for (let i = 0; i < amount; i++) {
         this.createElement("br")
     }
 }
 
+/**
+ * I got tired of typing out document.getElementByID()
+ * @param {string} ObjectID
+ * @returns {HTMLElement}
+ */
 export function id(ObjectID) {
     return document.getElementById(ObjectID)
 }
 
+/**
+ * A superclass for custom arrays
+ */
 export class ArrayPlus {
     constructor(baseData=[]) {
         this.array = baseData
     }
 
     function
+    /**
+     * Returns the length of the array
+     * @returns {number}
+     */
     length() {
         return this.array.length
     }
 
+    /**
+     * Sorts and returns this array using the key/function given
+     * @param func
+     * @returns {*[]}
+     */
     sort(func=(a, b) => a - b) {
         this.array.sort(func)
         return this.array
     }
 
+    /**
+     * Gets the element at the given index
+     * @param {integer} index
+     * @returns {*}
+     */
     get(index) {
         return this.array[index]
     }
 
+    /**
+     * Pushes/Appends an item to the end of the list
+     * @param {any} item
+     */
     push(item) {
         this.array.push(item)
     }
 
+    /**
+     * Deletes an item at a specified index
+     * @param {integer} index
+     */
     delete(index) {
         delete this.array[index]
         if (this.array.length === 1 && this.array[0] === undefined) {
@@ -82,14 +120,29 @@ export class ArrayPlus {
         }
     }
 
+    /**
+     * Returns this array as a string, joined by the given connector
+     * @param {string} connector
+     * @returns {string}
+     */
     join(connector=" ") {
         return this.array.join(connector)
     }
 
+    /**
+     * Checks if this array includes item
+     * @param {any} item
+     * @returns {boolean}
+     */
     includes(item) {
         return this.array.includes(item)
     }
 
+    /**
+     * Removes an item based on its name, and returns if it was present
+     * @param {any} item
+     * @returns {boolean}
+     */
     remove(item) {
         for (let i = 0; i < this.array.length; i++) {
             if (this.array[i] === item) {
@@ -100,11 +153,18 @@ export class ArrayPlus {
         return false
     }
 
+    /**
+     * Returns the raw array of this object
+     * @returns {Array}
+     */
     raw() {
         return this.array
     }
 }
 
+/**
+ * A Custom Array that only allows unique elements
+ */
 export class UniqueArray extends ArrayPlus {
     constructor(unfilteredData=[]) {
         super([]);
@@ -126,6 +186,10 @@ export class UniqueArray extends ArrayPlus {
     }
 
     function
+    /**
+     * Adds an item to the current array
+     * @param {any} item
+     */
     push(item) {
         let lowercaseArray = []
         for (let i = 0; i < this.length(); i++) {
@@ -137,6 +201,11 @@ export class UniqueArray extends ArrayPlus {
     }
 }
 
+/**
+ * Returns the total of all numbers in the array
+ * @param {number[]} array
+ * @returns {number}
+ */
 export function sum(array) {
     let total = 0
     for (let i = 0; i < array.length; i++) {
@@ -145,6 +214,10 @@ export function sum(array) {
     return total
 }
 
+/**
+ * Returns the total of all numbers in this array
+ * @returns {number}
+ */
 Array.prototype.sum = function () {
     return sum(this)
 }
