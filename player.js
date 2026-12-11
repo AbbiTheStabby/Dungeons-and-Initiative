@@ -28,6 +28,7 @@ if (columns !== 0) {
 headerRow.createElement("span", [], "Conditions")
 
 function loadCreatures() {
+    table.clear(1)
     let encounter = localStorage.get("Encounter")
     for (let i = 0; i < encounter.length; i++) {
         let creatureRow = table.createElement("div", rowClasses)
@@ -42,5 +43,11 @@ function loadCreatures() {
         creatureRow.createElement("span", [], encounter[i]["Conditions"].join(", "))
     }
 }
+
+window.addEventListener("storage", function(event) {
+    if (event.storageArea === localStorage) {
+        loadCreatures()
+    }
+})
 
 loadCreatures()
