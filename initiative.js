@@ -110,24 +110,28 @@ id("deleteButton").addEventListener("click", function(event) {
 })
 
 function deleteCreatures(event) {
-    if (event.shiftKey || window.confirm("Are you sure you want to delete?")) {
-        let selectedCreatures = sessionStorage.get("currentlyActive")
-        for (let i = 0; i < selectedCreatures.length; i++) {
-            initBox.children[selectedCreatures[i]].remove()
-            creatureArray.delete(i)
-            localStorage.set("Encounter", creatureArray.json())
+    if (sessionStorage.get("currentlyActive").length > 0) {
+        if (event.shiftKey || window.confirm("Are you sure you want to delete?")) {
+            let selectedCreatures = sessionStorage.get("currentlyActive")
+            for (let i = 0; i < selectedCreatures.length; i++) {
+                initBox.children[selectedCreatures[i]].remove()
+                creatureArray.delete(i)
+                localStorage.set("Encounter", creatureArray.json())
+            }
+            sessionStorage.set("currentlyActive", [])
         }
-        sessionStorage.set("currentlyActive", [])
     }
 }
 
 id("editCondButton").addEventListener("click", function() {
-    let overlayObject = overlay()
-    let premadeBox = overlayObject.createElement("div", ["premadeCond"], "Existing conditions will go here... eventually")
+    if (sessionStorage.get("currentlyActive").length > 0) {
+        let overlayObject = overlay()
+        let premadeBox = overlayObject.createElement("div", ["premadeCond"], "Existing conditions will go here... eventually")
 
-    let removeBox = overlayObject.createElement("div", ["removeCond"])
+        let removeBox = overlayObject.createElement("div", ["removeCond"])
 
-    let customBox = overlayObject.createElement("div", ["customCond"])
+        let customBox = overlayObject.createElement("div", ["customCond"])
+    }
 })
 
 id("import").addEventListener("click", function() {
