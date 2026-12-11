@@ -172,13 +172,13 @@ id("import").addEventListener("click", function() {
 })
 
 id("addMonster").addEventListener("click", function() {
-    let overlay = overlay()
+    let overlayObject = overlay()
     const monsterData = {"Initiative": "initiative", "Health": "health", "Armour Class": "armour", "Name": "name", "Unique Identifier": "identifier"}
     Object.entries(monsterData).forEach(([text, id]) => {
-        overlay.createElement("label", [], text + ": ").setAttribute("for", id)
-        overlay.createElement("input", [], "", id).type = "textbox"
+        overlayObject.createElement("label", [], text + ": ").setAttribute("for", id)
+        overlayObject.createElement("input", [], "", id).type = "textbox"
     })
-    overlay.createElement("button", [], "Add Monster").addEventListener("click", function() {
+    overlayObject.createElement("button", [], "Add Monster").addEventListener("click", function() {
         let armour = parseInt(id("armour").value)
         if (!isNaN(armour)) {
             let health = id("health").value
