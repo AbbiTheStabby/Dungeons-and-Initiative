@@ -28,14 +28,6 @@ body {
     padding: 4px;
 }
 
-#playerMonsterTable > div > span:last-child {
-    border-width: 0 0 1px 0 !important;
-}
-
-#playerMonsterTable > div:last-child > span {
-    border-width: 0 1px 0 0;
-}
-
 #playerMonsterTable > div:first-child > span {
     border-width: 0 1px 1px 0;
     border-style: solid;
