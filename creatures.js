@@ -118,6 +118,9 @@ class Creature {
             this.currentHp = this.maxHp
             this.conditions.remove("Bloodied")
             this.conditions.remove("Dead")
+        } else {
+            this.conditions.remove("Bloodied")
+            this.conditions.remove("Dead")
         }
     }
 
