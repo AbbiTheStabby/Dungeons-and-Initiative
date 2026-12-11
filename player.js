@@ -32,7 +32,7 @@ function loadCreatures() {
     for (let i = 0; i < encounter.length; i++) {
         let creatureRow = table.createElement("div", rowClasses)
         creatureRow.createElement("span", [], encounter[i]["Init"])
-        creatureRow.createElement("span", [], encounter[i]["Name"] + encounter[i]["Identifier"] !== "" ? ` (${encounter[i]["Identifier"]})` : "")
+        creatureRow.createElement("span", [], encounter[i]["Name"] + (encounter[i]["Identifier"] !== "" ? ` (${encounter[i]["Identifier"]})` : ""))
         if (showAC) {
             creatureRow.createElement("span", [], encounter[i]["AC"])
         }
