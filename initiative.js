@@ -37,6 +37,9 @@ function loadCreatures() {
 
     for (let i = 0; i < creatureArray.length(); i++) {
         let creatureObject = initBox.renderCreature(creatureArray.get(i))
+        if (sessionStorage.get("currentlyActive").includes(i)) {
+            creatureObject.classList.add("active")
+        }
         creatureObject.addEventListener("click", function(event) {
             let thisIndex = Array.from(initBox.children).indexOf(this)
             if (event.ctrlKey) {
