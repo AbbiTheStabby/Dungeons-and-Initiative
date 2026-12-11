@@ -124,13 +124,31 @@ function deleteCreatures(event) {
 }
 
 id("editCondButton").addEventListener("click", function() {
-    if (sessionStorage.get("currentlyActive").length > 0) {
+    let selectedCreatures = sessionStorage.get("currentlyActive")
+    if (selectedCreatures.length > 0) {
         let overlayObject = overlay()
         let premadeBox = overlayObject.createElement("div", ["premadeCond"], "Existing conditions will go here... eventually")
 
         let removeBox = overlayObject.createElement("div", ["removeCond"])
+        if (selectedCreatures.length > 1) {
+            removeBox.textContent = "Multiple Creatures Selected"
+        }
 
         let customBox = overlayObject.createElement("div", ["customCond"])
+        let customText = customBox.createElement("input")
+        customText.type = "text"
+        customBox.createElement("button", [], "Add Condition").addEventListener("click", function(event) {
+            if (Boolean(customText.value.trim())) {
+                for (let i = 0; i < selectedCreatures.length; i++) {
+                    creatureArray.get(i).addCond(customText.value)
+                    console.log(`added ${customText.value} to ${creatureArray.get(i).name}`)
+                }
+                if (!event.shiftKey) {
+                    window.document.body.removeChild(overlayObject.parentElement)
+                    loadCreatures()
+                }
+            }
+        })
     }
 })
 
