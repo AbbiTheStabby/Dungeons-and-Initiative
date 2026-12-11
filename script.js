@@ -160,6 +160,18 @@ export class ArrayPlus {
     raw() {
         return this.array
     }
+
+    /**
+     * Returns this array where every element is lowercase
+     * @returns {*[]}
+     */
+    toLowerCase() {
+        let lowered = []
+        for (let i = 0; i < this.array.length; i++) {
+            lowered.push(this.array[i].toLowerCase())
+        }
+        return lowered
+    }
 }
 
 /**
