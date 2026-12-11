@@ -204,3 +204,24 @@
     width: calc(43svw - 16px);
     float: right
 }
+
+.premadeCond {
+    float: left;
+    width: 50%;
+    height: 50%;
+    background-color: blue;
+}
+
+.customCond {
+    float: left;
+    width: 50%;
+    height: 50%;
+    background-color: red;
+}
+
+.removeCond {
+    float: right;
+    width: 50%;
+    height: 100%;
+    background-color: green;
+}

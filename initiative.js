@@ -121,6 +121,15 @@ function deleteCreatures(event) {
     }
 }
 
+id("editCondButton").addEventListener("click", function() {
+    let overlayObject = overlay()
+    let premadeBox = overlayObject.createElement("div", ["premadeCond"], "Existing conditions will go here... eventually")
+
+    let removeBox = overlayObject.createElement("div", ["removeCond"])
+
+    let customBox = overlayObject.createElement("div", ["customCond"])
+})
+
 id("import").addEventListener("click", function() {
     let overlayObject = overlay()
     let scrollbox = overlayObject.createElement("div", ["popup-scrollbox"])
