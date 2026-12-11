@@ -90,7 +90,7 @@ function loadCreatures() {
             }
             let monsterDataObject = id("monsterData")
             monsterDataObject.clear()
-            if (selectedMonster !== null) {
+            if ((selectedMonster !== null) && (selectedMonster !== undefined)) {
                 activeObjects[0].statblock(monsterDataObject.createElement("div"))
             } else {
                 monsterDataObject.createElement("h1", [], textMessage)
