@@ -144,10 +144,10 @@ id("editCondButton").addEventListener("click", function() {
                     creatureArray.get(i).addCond(customText.value)
                     console.log(`added ${customText.value} to ${creatureArray.get(i).name}`)
                 }
-                if (!event.shiftKey) {
-                    window.document.body.removeChild(overlayObject.parentElement)
-                    loadCreatures()
-                }
+            }
+            if (!event.shiftKey) {
+                window.document.body.removeChild(overlayObject.parentElement)
+                loadCreatures()
             }
         })
     }
