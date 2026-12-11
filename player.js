@@ -39,7 +39,7 @@ function loadCreatures() {
         if (showHealth) {
             creatureRow.createElement("span", [], encounter[i]["TempHP"] > 0 ? `${encounter[i]["CurrentHP"]} + ${encounter[i]["TempHP"]} / ${encounter[i]["MaxHP"]}` : `${encounter[i]["CurrentHP"]} / ${encounter[i]["MaxHP"]}`)
         }
-        creatureRow.createElement("span", [], encounter[i]["Conditions"]["array"].join(", "))
+        creatureRow.createElement("span", [], encounter[i]["Conditions"].join(", "))
     }
 }
 
