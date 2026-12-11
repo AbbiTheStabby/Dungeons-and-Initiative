@@ -79,23 +79,31 @@ class Creature {
 
     harm(damage) {
         damage = parseInt(damage)
-        if (this.tempHp > damage) {
-            this.tempHp -= damage
-        } else {
-            damage -= this.tempHp
-            this.tempHp = 0
-            this.currentHp -= damage
-            this.healthCheck()
+        if (Number.isInteger(damage)) {
+            if (this.tempHp > damage) {
+                this.tempHp -= damage
+            } else {
+                damage -= this.tempHp
+                this.tempHp = 0
+                this.currentHp -= damage
+                this.healthCheck()
+            }
         }
     }
 
     heal(health) {
-        this.currentHp += parseInt(health)
-        this.healthCheck()
+        health = parseInt(health)
+        if (Number.isInteger(health)) {
+            this.currentHp += parseInt(health)
+            this.healthCheck()
+        }
     }
 
     temp(amount) {
-        this.tempHp = parseInt(amount)
+        amount = parseInt(amount)
+        if (Number.isInteger(amount)) {
+            this.tempHp = amount
+        }
     }
 
     healthCheck() {
