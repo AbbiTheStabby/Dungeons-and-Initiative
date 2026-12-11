@@ -212,6 +212,10 @@
     background-color: blue;
 }
 
+.customCond > * {
+    margin: 8px
+}
+
 .customCond {
     float: left;
     width: 50%;
