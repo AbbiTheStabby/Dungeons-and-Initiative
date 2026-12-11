@@ -136,6 +136,7 @@ id("editCondButton").addEventListener("click", function() {
 
         let customBox = overlayObject.createElement("div", ["customCond"])
         let customText = customBox.createElement("input")
+        customBox.break()
         customText.type = "text"
         customBox.createElement("button", [], "Add Condition").addEventListener("click", function(event) {
             if (Boolean(customText.value.trim())) {

@@ -216,7 +216,31 @@
     float: left;
     width: 50%;
     height: 50%;
-    background-color: red;
+    text-align: center;
+    align-content: center;
+}
+
+.customCond button {
+    background-color: var(--fronterground);
+    margin: 8px;
+    padding: 8px;
+    width: 40%
+}
+
+.customCond input {
+    background-color: var(--background);
+    border: none;
+    caret-color: var(--text);
+    padding: 8px;
+    width: 60%
+}
+
+.customCond button:hover {
+    background-color: var(--navbar);
+}
+
+.customCond button:active {
+    background-color: var(--midground);
 }
 
 .removeCond {
