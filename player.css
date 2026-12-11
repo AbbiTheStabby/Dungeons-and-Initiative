@@ -16,6 +16,10 @@ body {
     grid-template-columns: 1fr 3fr 5fr !important;
 }
 
+.columnFallback span {
+    border-bottom-width: 1px !important;
+}
+
 #playerMonsterTable > div > span {
     border-width: 0 1px 1px 0;
     border-style: solid;
