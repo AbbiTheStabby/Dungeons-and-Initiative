@@ -42,7 +42,7 @@ HTMLElement.prototype.createElement = function(tag, classes = [], textContent=""
  */
 HTMLElement.prototype.clear = function(amountLeft = 0) {
     while (this.children.length > amountLeft) {
-        this.removeChild(this.firstChild)
+        this.removeChild(this.lastChild)
     }
 }
 
