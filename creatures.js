@@ -112,6 +112,20 @@ class Creature {
             this.conditions.remove("Dead")
         }
     }
+
+    addCond(condition) {
+        if (!this.conditions.toLowerCase().includes(condition.toLowerCase())) {
+            this.conditions.push(condition)
+        }
+    }
+
+    removeCond(condition) {
+        if (!this.conditions.remove(condition)) {
+            if (!this.conditions.remove(condition.toLowerCase())) {
+                this.conditions.remove(condition.toUpperCase())
+            }
+        }
+    }
 }
 
 export class Monster extends Creature {
