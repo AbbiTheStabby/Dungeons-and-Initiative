@@ -114,7 +114,7 @@ export class ArrayPlus {
      * @param {integer} index
      */
     delete(index) {
-        delete this.array[index]
+        this.array.splice(index, 1)
         if (this.array.length === 1 && this.array[0] === undefined) {
             this.array = []
         }
