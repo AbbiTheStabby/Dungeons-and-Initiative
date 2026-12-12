@@ -137,18 +137,19 @@ id("editCondButton").addEventListener("click", function() {
         let removeBox = overlayObject.createElement("div", ["removeCond"])
         if (selectedCreatures.length > 1) {
             removeBox.textContent = "Multiple Creatures Selected"
-        }
-        for (let i = 0; i < creature.conditions.length(); i++) {
-            if (creature.conditions.get(i) === "Dead" || creature.conditions.get(i) === "Bloodied") {
-                removeBox.createElement("div", [], creature.conditions.get(i))
-            } else {
-                let elementBox = removeBox.createElement("div", [], creature.conditions.get(i))
-                let closeButton = elementBox.createElement("button", [], "X")
-                elementBox.addEventListener("click", function() {
-                    creature.removeCond(this.textContent.slice(0, -1))
-                    creatureArray.set(selectedCreatures[0], creature)
-                    this.parentElement.removeChild(this)
-                })
+        } else {
+            for (let i = 0; i < creature.conditions.length(); i++) {
+                if (creature.conditions.get(i) === "Dead" || creature.conditions.get(i) === "Bloodied") {
+                    removeBox.createElement("div", [], creature.conditions.get(i))
+                } else {
+                    let elementBox = removeBox.createElement("div", [], creature.conditions.get(i))
+                    elementBox.createElement("button", [], "X")
+                    elementBox.addEventListener("click", function () {
+                        creature.removeCond(this.textContent.slice(0, -1))
+                        creatureArray.set(selectedCreatures[0], creature)
+                        this.parentElement.removeChild(this)
+                    })
+                }
             }
         }
 
@@ -161,12 +162,21 @@ id("editCondButton").addEventListener("click", function() {
             if (Boolean(customText.value.trim())) {
                 for (let i = 0; i < selectedCreatures.length; i++) {
                     creatureArray.get(i).addCond(customText.value)
-                    console.log(`added ${customText.value} to ${creatureArray.get(i).name}`)
                 }
             }
             if (!event.shiftKey) {
                 window.document.body.removeChild(overlayObject.parentElement)
                 loadCreatures()
+            } else {
+                if (selectedCreatures.length === 1) {
+                    let elementBox = removeBox.createElement("div", [], customText.value)
+                    elementBox.createElement("button", [], "X")
+                    elementBox.addEventListener("click", function() {
+                        creature.removeCond(this.textContent.slice(0, -1))
+                        creatureArray.set(selectedCreatures[0], creature)
+                        this.parentElement.removeChild(this)
+                    })
+                }
             }
         })
     }
