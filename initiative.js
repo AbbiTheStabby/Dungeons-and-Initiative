@@ -18,9 +18,9 @@ function overlay() {
     return overlayObject.createElement("div")
 }
 
-function tooltip(text, event, parent) {
+function tooltip(text, event, parent, useHTML=false) {
     document.querySelectorAll('.tooltip').forEach(e => e.remove());
-    let tooltipObject = window.document.body.createElement("div", ["tooltip"], text)
+    let tooltipObject = window.document.body.createElement("div", ["tooltip"], text, "", useHTML)
     tooltipObject.setAttribute("style", `left: ${event.pageX + 12}px; top: ${event.pageY + 12}px;`)
     window.addEventListener("mousemove", function(moveEvent) {
         tooltipObject.setAttribute("style", `left: ${moveEvent.pageX + 12}px; top: ${moveEvent.pageY + 12}px;`)
@@ -206,12 +206,16 @@ id("import").addEventListener("click", function() {
     let overlayObject = overlay()
     let scrollbox = overlayObject.createElement("div", ["importMonsters"])
     Object.entries(monsters).forEach(([name, data]) => {
-        scrollbox.createElement("div", [], name).addEventListener("click", function(event) {
+        let monsterObject = scrollbox.createElement("div", [], name)
+        monsterObject.addEventListener("click", function(event) {
             creatureArray.push(new ImportedMonster(name, data))
             if (!event.shiftKey) {
                 window.document.body.removeChild(overlayObject.parentElement)
                 loadCreatures()
             }
+        })
+        monsterObject.addEventListener("mouseover", function(event) {
+            tooltip(`CR: ${data["CR"] >= 1 ? data["CR"] : "1/" + 1 / data["CR"]}<br>Type: ${data["Type"]}<br>AC: ${data["Armour"]}<br>HP: ${data["HP"][0]}d${data["HP"][1]}+${data["HP"][2]}`, event, this, true)
         })
     })
 })
