@@ -18,6 +18,26 @@ function overlay() {
     return overlayObject.createElement("div")
 }
 
+function tooltip(text, event, parent) {
+    document.querySelectorAll('.tooltip').forEach(e => e.remove());
+    let tooltipObject = window.document.body.createElement("div", ["tooltip"], text)
+    tooltipObject.setAttribute("style", `left: ${event.pageX + 12}px; top: ${event.pageY + 12}px;`)
+    window.addEventListener("mousemove", function(moveEvent) {
+        tooltipObject.setAttribute("style", `left: ${moveEvent.pageX + 12}px; top: ${moveEvent.pageY + 12}px;`)
+    })
+    checkHover()
+
+    function checkHover() {
+        setTimeout(function(){
+            if (tooltipObject.matches(":hover") || parent.matches(":hover")) {
+                checkHover()
+            } else {
+                window.document.body.removeChild(tooltipObject)
+            }
+        }, 1000)
+    }
+}
+
 sessionStorage.set("lastClickedIndex", -1)
 sessionStorage.set("currentlyActive", [])
 

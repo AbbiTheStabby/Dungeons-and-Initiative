@@ -331,3 +331,13 @@
         width: calc(100% - 16px) !important;
     }
 }
+
+/* Tooltip */
+.tooltip {
+    background-color: var(--deepground);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    padding: 8px
+}
