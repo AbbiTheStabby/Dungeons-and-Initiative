@@ -24,6 +24,10 @@ export function createDiceElement(amount=1, size=20, bonus=0, descriptor="") {
 
 export function createTestElement(bonus=0, descriptor="") {
     let element = createDiceElement(1, 20, bonus, descriptor)
-    element.textContent = "+" + bonus
+    if (String(bonus)[0] === "-") {
+        element.textContent = String(bonus)
+    } else {
+        element.textContent = "+" + bonus
+    }
     return element
 }

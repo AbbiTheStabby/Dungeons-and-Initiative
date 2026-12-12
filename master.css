@@ -40,3 +40,7 @@ button:hover {
 button:active {
     background-color: var(--navbar);
 }
+
+abbr {
+    cursor: pointer;
+}
