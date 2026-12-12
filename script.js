@@ -110,6 +110,15 @@ export class ArrayPlus {
     }
 
     /**
+     * Sets the value of the object at the specified index
+     * @param {Number} index
+     * @param value
+     */
+    set(index, value) {
+        this.array[index] = value
+    }
+
+    /**
      * Deletes an item at a specified index
      * @param {integer} index
      */
