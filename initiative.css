@@ -249,7 +249,49 @@
 
 .removeCond {
     float: right;
-    width: 50%;
-    height: 100%;
-    background-color: green;
+    width: calc(50% - 24px);
+    height: calc(100% - 16px);
+    display: flex;
+    padding-right: 8px;
+    gap: 8px;
+    margin: 8px;
+    overflow-y: scroll;
+    scrollbar-color: var(--text) var(--foreground);
+}
+
+.removeCond > div {
+    background-color: var(--navbar);
+    padding: 8px;
+    width: calc(50% - 16px);
+    float: left;
+    height: 32px;
+    align-content: center;
+    position: relative;
+}
+
+.removeCond > div:hover > button{
+    background-color: color-mix(in srgb, var(--foreground), var(--primary));
+}
+
+.removeCond > div:active > button {
+    background-color: color-mix(in srgb, var(--foreground), var(--secondary));
+}
+
+.removeCond > div > button {
+    background-color: var(--navbar);
+    border: 1px solid var(--text);
+    float: right;
+    align-content: center;
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    padding: 0;
+    right: 12px;
+    top: 12px
+}
+
+@media (max-width: 1000px) {
+    .removeCond > div {
+        width: calc(100% - 16px) !important;
+    }
 }

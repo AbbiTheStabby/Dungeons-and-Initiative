@@ -130,11 +130,21 @@ id("editCondButton").addEventListener("click", function() {
     let selectedCreatures = sessionStorage.get("currentlyActive")
     if (selectedCreatures.length > 0) {
         let overlayObject = overlay()
+        let creature = creatureArray.get(selectedCreatures[0])
         let premadeBox = overlayObject.createElement("div", ["premadeCond"], "Existing conditions will go here... eventually")
 
         let removeBox = overlayObject.createElement("div", ["removeCond"])
         if (selectedCreatures.length > 1) {
             removeBox.textContent = "Multiple Creatures Selected"
+        }
+        for (let i = 0; i < creature.conditions.length(); i++) {
+            if (creature.conditions.get(i) === "Dead" || creature.conditions.get(i) === "Bloodied") {
+                removeBox.createElement("div", [], creature.conditions.get(i))
+            } else {
+                removeBox.createElement("div", [], creature.conditions.get(i)).createElement("button", [], "X").addEventListener("click", function() {
+
+                })
+            }
         }
 
         let customBox = overlayObject.createElement("div", ["customCond"])
