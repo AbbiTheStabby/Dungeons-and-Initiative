@@ -12,6 +12,7 @@ function overlay() {
     overlayObject.addEventListener("click", function(event) {
         if (event.target === overlayObject) {
             this.parentElement.removeChild(this)
+            loadCreatures()
         }
     })
     return overlayObject.createElement("div")
@@ -141,8 +142,12 @@ id("editCondButton").addEventListener("click", function() {
             if (creature.conditions.get(i) === "Dead" || creature.conditions.get(i) === "Bloodied") {
                 removeBox.createElement("div", [], creature.conditions.get(i))
             } else {
-                removeBox.createElement("div", [], creature.conditions.get(i)).createElement("button", [], "X").addEventListener("click", function() {
-
+                let elementBox = removeBox.createElement("div", [], creature.conditions.get(i))
+                let closeButton = elementBox.createElement("button", [], "X")
+                elementBox.addEventListener("click", function() {
+                    creature.removeCond(this.textContent.slice(0, -1))
+                    creatureArray.set(selectedCreatures[0], creature)
+                    this.parentElement.removeChild(this)
                 })
             }
         }
