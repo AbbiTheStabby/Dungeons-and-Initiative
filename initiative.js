@@ -184,7 +184,7 @@ id("editCondButton").addEventListener("click", function() {
 
 id("import").addEventListener("click", function() {
     let overlayObject = overlay()
-    let scrollbox = overlayObject.createElement("div", ["popup-scrollbox"])
+    let scrollbox = overlayObject.createElement("div", ["importMonsters"])
     Object.entries(monsters).forEach(([name, data]) => {
         scrollbox.createElement("div", [], name).addEventListener("click", function(event) {
             creatureArray.push(new ImportedMonster(name, data))

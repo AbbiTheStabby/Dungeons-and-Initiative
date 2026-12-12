@@ -189,6 +189,10 @@
     z-index: 1
 }
 
+.overlay * {
+    scrollbar-color: var(--text) var(--foreground);
+}
+
 .overlay > div {
     background-color: var(--foreground);
     width: 86%;
@@ -197,12 +201,45 @@
     opacity: 1
 }
 
-.overlay-scrollbox {
+.importMonsters {
     overflow-y: scroll;
     height: calc(86svh - 16px);
     padding: 8px;
     width: calc(43svw - 16px);
-    float: right
+    float: right;
+    cursor: pointer;
+}
+
+.importMonsters div {
+    padding: 8px;
+}
+
+.importMonsters div:nth-child(2n) {
+    background-color: var(--fronterground);
+}
+
+.importMonsters div:nth-child(2n)::selection {
+    background-color: var(--fronterground);
+}
+
+.importMonsters div:nth-child(2n-1)::selection {
+    background-color: var(--foreground);
+}
+
+.importMonsters div:nth-child(2n):hover {
+    background-color: color-mix(in srgb, var(--fronterground), var(--primary));
+}
+
+.importMonsters div:nth-child(2n-1):hover {
+    background-color: color-mix(in srgb, var(--foreground), var(--primary));
+}
+
+.importMonsters div:nth-child(2n):active {
+    background-color: color-mix(in srgb, var(--fronterground), var(--secondary));
+}
+
+.importMonsters div:nth-child(2n-1):active {
+    background-color: color-mix(in srgb, var(--foreground), var(--secondary));
 }
 
 .premadeCond {
@@ -256,7 +293,6 @@
     gap: 8px;
     margin: 8px;
     overflow-y: scroll;
-    scrollbar-color: var(--text) var(--foreground);
 }
 
 .removeCond > div {
