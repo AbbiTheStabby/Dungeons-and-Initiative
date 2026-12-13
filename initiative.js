@@ -309,6 +309,15 @@ id("tempButton").addEventListener("click", function() {
     loadCreatures()
 })
 
+id("identifierButton").addEventListener("click", function() {
+    if (sessionStorage.get("currentlyActive").length === 1) {
+        let existingItem = creatureArray.get(sessionStorage.get("currentlyActive")[0])
+        existingItem.identifier = prompt("New Identifier")
+        creatureArray.set(sessionStorage.get("currentlyActive")[0], existingItem)
+        loadCreatures()
+    }
+})
+
 let showAC = id("showAC")
 let showHealth = id("showHealth")
 id("openPlayerScreen").addEventListener("click", function(event) {
