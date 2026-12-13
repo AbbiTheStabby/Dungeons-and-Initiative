@@ -44,3 +44,10 @@ button:active {
 abbr {
     cursor: pointer;
 }
+
+input[type="text"] {
+    background-color: var(--midground);
+    border: none;
+    padding: 2px;
+    caret-color: var(--text);
+}

@@ -226,7 +226,7 @@ id("addMonster").addEventListener("click", function() {
     const monsterData = {"Initiative": "initiative", "Health": "health", "Armour Class": "armour", "Name": "name", "Unique Identifier": "identifier"}
     Object.entries(monsterData).forEach(([text, id]) => {
         overlayObject.createElement("label", [], text + ": ").setAttribute("for", id)
-        overlayObject.createElement("input", [], "", id).type = "textbox"
+        overlayObject.createElement("input", [], "", id).type = "text"
     })
     overlayObject.createElement("button", [], "Add Monster").addEventListener("click", function() {
         let armour = parseInt(id("armour").value)
@@ -261,7 +261,7 @@ id("addPlayer").addEventListener("click", function() {
     const playerData = {"Initiative": "initiative", "Armour Class": "armour", "Name": "name"}
     Object.entries(playerData).forEach(([text, id]) => {
         overlayObject.createElement("label", [], text + ": ").setAttribute("for", id)
-        overlayObject.createElement("input", [], "", id).type = "textbox"
+        overlayObject.createElement("input", [], "", id).type = "text"
     })
     overlayObject.createElement("button", [], "Add Player").addEventListener("click", function() {
         let armour = parseInt(id("armour").value)
