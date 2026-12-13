@@ -33,12 +33,16 @@ function loadCreatures() {
     for (let i = 0; i < encounter.length; i++) {
         let creatureRow = table.createElement("div", rowClasses)
         creatureRow.createElement("span", [], encounter[i]["Init"])
-        creatureRow.createElement("span", [], encounter[i]["Name"] + (encounter[i]["Identifier"] !== "" ? ` (${encounter[i]["Identifier"]})` : ""))
+        creatureRow.createElement("span", [], encounter[i]["Name"] + (encounter[i]["Identifier"] !== "" && encounter[i]["Identifier"] ? ` (${encounter[i]["Identifier"]})` : ""))
         if (showAC) {
             creatureRow.createElement("span", [], encounter[i]["AC"])
         }
         if (showHealth) {
-            creatureRow.createElement("span", [], encounter[i]["TempHP"] > 0 ? `${encounter[i]["CurrentHP"]} + ${encounter[i]["TempHP"]} / ${encounter[i]["MaxHP"]}` : `${encounter[i]["CurrentHP"]} / ${encounter[i]["MaxHP"]}`)
+            if (encounter[i]["Tag"] === "Player") {
+                creatureRow.createElement("span", [])
+            } else {
+                creatureRow.createElement("span", [], encounter[i]["TempHP"] > 0 ? `${encounter[i]["CurrentHP"]} + ${encounter[i]["TempHP"]} / ${encounter[i]["MaxHP"]}` : `${encounter[i]["CurrentHP"]} / ${encounter[i]["MaxHP"]}`)
+            }
         }
         creatureRow.createElement("span", [], encounter[i]["Conditions"].join(", "))
     }
