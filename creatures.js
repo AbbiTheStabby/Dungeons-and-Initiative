@@ -17,6 +17,8 @@ export class CreatureArray extends ArrayPlus {
                     currentCreatureObject.init = currentCreature["Init"]
                     currentCreatureObject.maxHp = currentCreature["MaxHP"]
                     currentCreatureObject.identifier = currentCreature["Identifier"]
+                } else if (currentCreature["Tag"] === "Player") {
+                    currentCreatureObject = new Player(currentCreature["Init"], currentCreature["AC"], currentCreature["Name"])
                 }
                 currentCreatureObject.currentHp = currentCreature["CurrentHP"]
                 currentCreatureObject.tempHp = currentCreature["TempHP"]
@@ -137,6 +139,33 @@ class Creature {
             }
         }
     }
+}
+
+export class Player extends Creature {
+    constructor(init, ac, name) {
+        super(init, 0, ac, name);
+    }
+    function
+    renderCreature() {
+        let container = createElement("div")
+        container.createElement("span", [], this.init)
+        container.createElement("span", [], this.ac)
+        container.createElement("span", [], "")
+        let identifier = this.identifier
+        if (identifier && identifier[0] !== " ") {
+            identifier = ` (${identifier})`
+        } else {
+            identifier = ""
+        }
+        container.createElement("span", [], this.name + identifier)
+        container.createElement("span", [], this.conditions.join(", "))
+        return container
+    }
+
+    // These just exist for efficiency
+    heal() {return true}
+    harm() {return true}
+    temp() {return true}
 }
 
 export class Monster extends Creature {

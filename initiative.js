@@ -1,8 +1,9 @@
-import {CreatureArray, ImportedMonster, Monster} from "/creatures.js"
+import {CreatureArray, ImportedMonster, Monster, Player} from "/creatures.js"
 import {createElement, id} from "/script.js"
 import {} from "/storage.js"
 import monsters from "/monsters.json" with {type:"json"}
-import {popup} from "./popup.js";
+import {popup} from "/popup.js";
+import {roll} from "/Dungeons-and-Initiative/dndScript.js";
 
 let initBox = id("initBox")
 let creatureArray = new CreatureArray(localStorage.get("Encounter"))
@@ -248,9 +249,38 @@ id("addMonster").addEventListener("click", function() {
                     }
                     creatureArray.push(newMonster)
                     loadCreatures()
-                    window.document.body.removeChild(overlay.parentElement)
+                    window.document.body.removeChild(overlayObject.parentElement)
                 }
             }
+        }
+    })
+})
+
+id("addPlayer").addEventListener("click", function() {
+    let overlayObject = overlay()
+    const playerData = {"Initiative": "initiative", "Armour Class": "armour", "Name": "name"}
+    Object.entries(playerData).forEach(([text, id]) => {
+        overlayObject.createElement("label", [], text + ": ").setAttribute("for", id)
+        overlayObject.createElement("input", [], "", id).type = "textbox"
+    })
+    overlayObject.createElement("button", [], "Add Player").addEventListener("click", function() {
+        let armour = parseInt(id("armour").value)
+        if (!isNaN(armour)) {
+            let initiative = id("initiative").value
+            let initBonus = 0
+            let initStatic
+            if (initiative.search("\\+\\d") || initiative.search("-\\d")) {
+                initBonus = parseInt(initiative)
+            } else if (!isNaN(parseInt(initiative))) {
+                initStatic = parseInt(initiative)
+            }
+            let newPlayer = new Player(initBonus, armour, id("name").value)
+            if (initStatic) {
+                newPlayer.init = initStatic
+            }
+            creatureArray.push(newPlayer)
+            loadCreatures()
+            window.document.body.removeChild(overlayObject.parentElement)
         }
     })
 })
