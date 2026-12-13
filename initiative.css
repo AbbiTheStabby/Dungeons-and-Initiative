@@ -201,6 +201,16 @@
     opacity: 1
 }
 
+.overlay > div > button {
+    background-color: var(--midground);
+    padding: 8px;
+    margin: 0 10px
+}
+
+.overlay > div > label {
+    margin: 16px
+}
+
 .importMonsters {
     overflow-y: scroll;
     height: calc(86svh - 16px);
