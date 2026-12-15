@@ -40,3 +40,7 @@ body {
 #playerMonsterTable > div:not(:first-child) > span {
     border-color: var(--sub-text)
 }
+
+.player span {
+    color: var(--primary)
+}

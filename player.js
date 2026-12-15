@@ -32,6 +32,9 @@ function loadCreatures() {
     let encounter = localStorage.get("Encounter")
     for (let i = 0; i < encounter.length; i++) {
         let creatureRow = table.createElement("div", rowClasses)
+        if (encounter[i]["Tag"] === "Player") {
+            creatureRow.classList.add("player")
+        }
         creatureRow.createElement("span", [], encounter[i]["Init"])
         creatureRow.createElement("span", [], encounter[i]["Name"] + (encounter[i]["Identifier"] !== "" && encounter[i]["Identifier"] ? ` (${encounter[i]["Identifier"]})` : ""))
         if (showAC) {
